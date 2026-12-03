@@ -51,41 +51,24 @@
       <div class="section-heading">
         <div>
           <h2>题型积累</h2>
-          <p>点卡片进入详情页，代码、心得、算法都在里面。</p>
+          <p>点卡片进入详情页，里面可以继续添加子题型。</p>
         </div>
       </div>
 
       <details class="panel">
         <summary>＋ 添加一条题型</summary>
         <form id="mistake-form" class="mini-form">
-          <div class="row">
-            <label class="field" style="margin:0;">
-              分类
-              <select name="topic">
-                <option>基础语法</option>
-                <option>循环与函数</option>
-                <option>数组</option>
-                <option>指针</option>
-                <option>字符串</option>
-                <option>排序与扫描</option>
-                <option>DP</option>
-                <option>输入输出</option>
-                <option>工程 / 编译</option>
-                <option>其他</option>
-              </select>
-            </label>
-            <label class="field" style="margin:0;">
-              一句话标题
-              <input name="title" type="text" maxlength="40" placeholder="例如：把 = 写成了 ==" required>
-            </label>
-          </div>
+          <label class="field" style="margin:0;">
+            标题
+            <input name="title" type="text" maxlength="40" placeholder="例如：进制转换" required>
+          </label>
           <label class="field" style="margin:0;">
             心得
-            <textarea name="wrong" maxlength="600" placeholder="当时的错误写法 / 现象" required></textarea>
+            <textarea name="wrong" maxlength="600" placeholder="这题的心得 / 易错点" required></textarea>
           </label>
           <label class="field" style="margin:0;">
             算法
-            <textarea name="right" maxlength="600" placeholder="应该怎么写 / 为什么会这样" required></textarea>
+            <textarea name="right" maxlength="600" placeholder="解题思路 / 关键算法" required></textarea>
           </label>
           <label class="field" style="margin:0;">
             代码（可选，稍后也能补）
@@ -190,27 +173,17 @@
     ];
 
     const starterMistakes = [
-      { topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')",
-        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;" },
-      { topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2 展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)",
-        code: "/* 错 */\n#define ROW RO+2\nint a[ROW * LOW];   // 展开为 RO+2*LOW\n\n/* 对 */\n#define ROW (RO+2)\nint a[ROW * LOW];" },
-      { topic: "字符串", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'", right: "复制完加 *a = '\\0';",
-        code: "char* my_strncat(char* a, const char* b, size_t n)\n{\n    char* ret = a;\n    while (*a) a++;\n    size_t i = 0;\n    while (i < n && b[i]) { a[i] = b[i]; i++; }\n    a[i] = '\\0';          /* 关键 */\n    return ret;\n}" },
-      { topic: "指针", title: "回文镜像下标算错", wrong: "a[r - 1 - i]，r 已是最后一个下标，再减 1 就错位", right: "用 i < j 双指针最稳",
-        code: "int i = 0, j = (int)strlen(s) - 1, ok = 1;\nwhile (i < j)\n{\n    if (s[i] != s[j]) { ok = 0; break; }\n    i++; j--;\n}" },
-      { topic: "排序与扫描", title: "把数据范围写死了", wrong: "while (... && t <= 5)，把 n 写成固定值 5", right: "while (t < n && a[t] == a[j])",
-        code: "int j = 0;\nwhile (j < n)\n{\n    int t = j;\n    while (t < n && a[t] == a[j]) t++;\n    /* 处理 j .. t-1 这一段 */\n    j = t;\n}" },
-      { topic: "输入输出", title: "占位符和类型对不上", wrong: "double 用 %f 读、long long 用 %d 输出", right: "double 用 %lf，long long 用 %lld",
-        code: "double d;\nlong long x;\nscanf(\"%lf\", &d);     /* 不是 %f */\nscanf(\"%lld\", &x);    /* 不是 %d */\nprintf(\"%.2f %lld\\n\", d, x);" }
+      { id: "s0", title: "把 = 写成了 ==", wrong: "赋值当比较，条件恒为真", right: "比较用 ==",
+        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;",
+        children: [] },
+      { id: "s1", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'", right: "复制完加 *a = '\\0';",
+        code: "char* my_strncat(char* a, const char* b, size_t n)\n{\n    char* ret = a;\n    while (*a) a++;\n    size_t i = 0;\n    while (i < n && b[i]) { a[i] = b[i]; i++; }\n    a[i] = '\\0';\n    return ret;\n}",
+        children: [] }
     ];
 
     const starterTips = [
-      { title: "写完先盯等号", content: "== 和 = 已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。" },
-      { title: "输出格式也是分", content: "蓝桥杯逐字符比对，多一个空格、少一个换行都是 0 分，照抄样例格式。" },
-      { title: "先想复杂度", content: "n 到 10 的 6 次方就别写双重循环，暴力只够拿部分分。" },
-      { title: "排序 + 扫描是模板", content: "众数、合并区间、去重、中位数，本质都是排完序再扫一遍。" },
-      { title: "DP 先想依赖谁", content: "数字三角形依赖下一行，所以从最底层往上算，循环方向由依赖关系决定。" },
-      { title: "报错只看第一行", content: "编译器第一个错误往往是真的，后面的多半是连锁反应，先修第一个。" }
+      { id: "t0", title: "写完先盯等号", content: "== 和 = 已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。" },
+      { id: "t1", title: "输出格式也是分", content: "蓝桥杯逐字符比对，多一个空格、少一个换行都是 0 分。" }
     ];
 
     function load(key, fallback) {
@@ -223,11 +196,11 @@
       try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
     }
 
-    /* 给老数据补 id，保证详情页链接稳定 */
     function withIds(list) {
       let changed = false;
       list.forEach((item, i) => {
         if (!item.id) { item.id = "s" + i + "-" + list.length; changed = true; }
+        if (!Array.isArray(item.children)) { item.children = []; changed = true; }
       });
       return changed;
     }
@@ -254,7 +227,7 @@
       const list = document.querySelector("#mistake-list");
       list.replaceChildren();
       if (mistakes.length === 0) {
-        list.append(emptyBox("还没有题型，点上面的「添加一条题型」记下第一条。"));
+        list.append(emptyBox("还没有题型，点上面的「添加一条题型」记下第一条."));
         return;
       }
 
@@ -262,10 +235,6 @@
         const card = document.createElement("a");
         card.className = "card mini-card";
         card.href = detailHref("mistake", item.id);
-
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = item.topic;
 
         const h3 = document.createElement("h3");
         h3.textContent = item.title;
@@ -276,9 +245,10 @@
 
         const hint = document.createElement("div");
         hint.className = "hint";
-        hint.textContent = (item.code && item.code.trim()) ? "进入详情看代码 →" : "进入详情 →";
+        const n = (item.children || []).length;
+        hint.textContent = n > 0 ? ("子题型 " + n + " 个 →") : "进入详情 →";
 
-        card.append(tag, h3, preview, hint);
+        card.append(h3, preview, hint);
         list.append(card);
       });
     }
@@ -321,11 +291,11 @@
       const data = new FormData(event.currentTarget);
       mistakes.unshift({
         id: "m" + Date.now(),
-        topic: data.get("topic"),
         title: data.get("title").trim(),
         wrong: data.get("wrong").trim(),
         right: data.get("right").trim(),
-        code: (data.get("code") || "").trim()
+        code: (data.get("code") || "").trim(),
+        children: []
       });
       save(mistakeKey, mistakes);
       renderMistakes();

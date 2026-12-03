@@ -35,12 +35,10 @@
     const tipKey = "c-study-tips";
 
     const starterMistakes = [
-      { id: "s0", topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')",
-        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;" },
-      { id: "s1", topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2 展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)",
-        code: "/* 错 */\n#define ROW RO+2\nint a[ROW * LOW];\n\n/* 对 */\n#define ROW (RO+2)\nint a[ROW * LOW];" }
+      { id: "s0", title: "把 = 写成了 ==", wrong: "赋值当比较，条件恒为真", right: "比较用 ==",
+        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;",
+        children: [] }
     ];
-
     const starterTips = [
       { id: "t0", title: "写完先盯等号", content: "== 和 = 已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。" }
     ];
@@ -70,6 +68,34 @@
     const index = list.findIndex(item => String(item.id) === String(id));
     const root = document.querySelector("#content");
 
+    if (index < 0) {
+      notFound();
+    } else {
+      renderView();
+    }
+
+    function autoGrow(el) {
+      el.style.height = "auto";
+      el.style.height = Math.max(el.scrollHeight + 2, 90) + "px";
+    }
+
+    function field(label, control, gap) {
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.style.margin = "0 0 " + (gap || 14) + "px";
+      const lab = document.createElement("span");
+      lab.textContent = label;
+      wrap.append(lab, control);
+      return wrap;
+    }
+
+    function bindAutoGrow(container) {
+      container.querySelectorAll("textarea").forEach(ta => {
+        autoGrow(ta);
+        ta.addEventListener("input", () => autoGrow(ta));
+      });
+    }
+
     function notFound() {
       const div = document.createElement("div");
       div.className = "notice";
@@ -83,12 +109,23 @@
       root.replaceChildren(div);
     }
 
-    if (index < 0) {
-      notFound();
-    } else {
-      renderView();
+    function codeBlock(code, emptyText) {
+      if (code && code.trim()) {
+        const pre = document.createElement("pre");
+        pre.className = "code";
+        const c = document.createElement("code");
+        c.textContent = code;
+        pre.append(c);
+        return pre;
+      }
+      const p = document.createElement("div");
+      p.className = "text";
+      p.style.color = "#a4b0a9";
+      p.textContent = emptyText || "（还没有代码）";
+      return p;
     }
 
+    /* ============ 主视图 ============ */
     function renderView() {
       const item = list[index];
       document.title = item.title + " · C 学习手记";
@@ -96,14 +133,9 @@
       const detail = document.createElement("article");
       detail.className = "detail";
 
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = isMistake ? item.topic : "学习心得";
-
       const h1 = document.createElement("h1");
       h1.textContent = item.title;
-
-      detail.append(tag, h1);
+      detail.append(h1);
 
       if (isMistake) {
         const l1 = document.createElement("div");
@@ -126,23 +158,7 @@
         l3.className = "label";
         l3.textContent = "代码";
 
-        const codeWrap = document.createElement("div");
-        if (item.code && item.code.trim()) {
-          const pre = document.createElement("pre");
-          pre.className = "code";
-          const code = document.createElement("code");
-          code.textContent = item.code;
-          pre.append(code);
-          codeWrap.append(pre);
-        } else {
-          const p = document.createElement("div");
-          p.className = "text";
-          p.style.color = "#a4b0a9";
-          p.textContent = "（还没有代码，点「编辑」添加）";
-          codeWrap.append(p);
-        }
-
-        detail.append(l1, pWrong, l2, pRight, l3, codeWrap);
+        detail.append(l1, pWrong, l2, pRight, l3, codeBlock(item.code, "（还没有代码，点「编辑」添加）"));
       } else {
         const l = document.createElement("div");
         l.className = "label";
@@ -169,7 +185,7 @@
       delBtn.className = "btn-danger";
       delBtn.textContent = "删除";
       delBtn.addEventListener("click", () => {
-        if (!confirm("删除这条内容？删除后无法恢复。")) return;
+        if (!confirm("删除这条内容？")) return;
         list.splice(index, 1);
         save(key, list);
         location.href = isMistake ? "index.html#mistakes" : "index.html#tips";
@@ -186,26 +202,176 @@
       actions.append(editBtn, delBtn, backBtn);
       detail.append(actions);
 
-      root.replaceChildren(detail);
+      const nodes = [detail];
+
+      if (isMistake) {
+        nodes.push(buildChildrenSection());
+      }
+
+      root.replaceChildren(...nodes);
+      bindAutoGrow(root);
     }
 
+    /* ============ 子题型 ============ */
+    function buildChildrenSection() {
+      const item = list[index];
+      if (!Array.isArray(item.children)) item.children = [];
 
-    function autoGrow(el) {
-      el.style.height = "auto";
-      const h = Math.max(el.scrollHeight + 2, 90);
-      el.style.height = h + "px";
+      const section = document.createElement("section");
+      section.className = "sub-section";
+
+      const head = document.createElement("div");
+      head.className = "section-heading";
+      const left = document.createElement("div");
+      const h2 = document.createElement("h2");
+      h2.textContent = "子题型";
+      const sub = document.createElement("p");
+      sub.textContent = "同一类题目的不同变体，只记算法和代码。";
+      left.append(h2, sub);
+      head.append(left);
+      section.append(head);
+
+      const listBox = document.createElement("div");
+      listBox.id = "child-list";
+      section.append(listBox);
+
+      const panel = document.createElement("details");
+      panel.className = "panel";
+      const summary = document.createElement("summary");
+      summary.textContent = "＋ 添加子题型";
+      panel.append(summary);
+
+      const form = document.createElement("form");
+      form.className = "mini-form";
+
+      const fAlgo = document.createElement("textarea");
+      fAlgo.placeholder = "这个变体的算法 / 思路";
+      fAlgo.required = true;
+
+      const fCode = document.createElement("textarea");
+      fCode.className = "code-input";
+      fCode.placeholder = "这个变体的代码";
+
+      form.append(field("算法", fAlgo), field("代码", fCode));
+
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "button";
+      submit.textContent = "保存子题型";
+      form.append(submit);
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        item.children.push({
+          id: "c" + Date.now(),
+          algo: fAlgo.value.trim(),
+          code: fCode.value.trim()
+        });
+        save(key, list);
+        form.reset();
+        panel.open = false;
+        renderChildren(listBox);
+        renderView();  /* 更新列表页的计数提示也需要重新渲染时保持 */
+      });
+
+      panel.append(form);
+      section.append(panel);
+
+      renderChildren(listBox);
+      return section;
     }
 
-    function field(label, control) {
-      const wrap = document.createElement("div");
-      wrap.className = "field";
-      wrap.style.margin = "0 0 16px";
-      const lab = document.createElement("span");
-      lab.textContent = label;
-      wrap.append(lab, control);
-      return wrap;
+    function renderChildren(box) {
+      const item = list[index];
+      box.replaceChildren();
+
+      if (!Array.isArray(item.children) || item.children.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "notice";
+        empty.textContent = "还没有子题型，点下面的「添加子题型」加一个。";
+        box.append(empty);
+        return;
+      }
+
+      item.children.forEach((child, ci) => {
+        const card = document.createElement("article");
+        card.className = "sub-card";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = "子题型 " + (ci + 1);
+
+        const l1 = document.createElement("div");
+        l1.className = "label";
+        l1.textContent = "算法";
+
+        const pAlgo = document.createElement("div");
+        pAlgo.className = "text right";
+        pAlgo.textContent = child.algo;
+
+        const l2 = document.createElement("div");
+        l2.className = "label";
+        l2.textContent = "代码";
+
+        const actions = document.createElement("div");
+        actions.className = "mini-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "mini-btn";
+        editBtn.textContent = "编辑";
+        editBtn.addEventListener("click", () => renderChildEditor(card, child, box));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn danger";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
+          if (!confirm("删除这个子题型？")) return;
+          item.children.splice(ci, 1);
+          save(key, list);
+          renderChildren(box);
+        });
+
+        actions.append(editBtn, delBtn);
+        card.append(h3, l1, pAlgo, l2, codeBlock(child.code, "（还没有代码）"), actions);
+        box.append(card);
+      });
     }
 
+    function renderChildEditor(card, child, box) {
+      const fAlgo = document.createElement("textarea");
+      fAlgo.value = child.algo;
+
+      const fCode = document.createElement("textarea");
+      fCode.className = "code-input";
+      fCode.value = child.code || "";
+
+      const actions = document.createElement("div");
+      actions.className = "mini-actions";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "mini-btn";
+      saveBtn.textContent = "保存";
+      saveBtn.addEventListener("click", () => {
+        child.algo = fAlgo.value.trim();
+        child.code = fCode.value;
+        save(key, list);
+        renderChildren(box);
+      });
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "mini-btn";
+      cancelBtn.textContent = "取消";
+      cancelBtn.addEventListener("click", () => renderChildren(box));
+
+      actions.append(saveBtn, cancelBtn);
+      card.replaceChildren(field("算法", fAlgo), field("代码", fCode), actions);
+      bindAutoGrow(card);
+    }
+
+    /* ============ 编辑主内容 ============ */
     function renderEditor() {
       const item = list[index];
 
@@ -220,20 +386,6 @@
       const fTitle = document.createElement("input");
       fTitle.type = "text";
       fTitle.value = item.title;
-
-      let fTopic = null;
-      if (isMistake) {
-        fTopic = document.createElement("select");
-        ["基础语法","循环与函数","数组","指针","字符串","排序与扫描","DP","输入输出","工程 / 编译","其他"]
-          .forEach(t => {
-            const o = document.createElement("option");
-            o.textContent = t;
-            if (t === item.topic) o.selected = true;
-            fTopic.append(o);
-          });
-        box.append(field("分类", fTopic));
-      }
-
       box.append(field("标题", fTitle));
 
       let fWrong = null, fRight = null, fCode = null;
@@ -262,7 +414,6 @@
       saveBtn.addEventListener("click", () => {
         item.title = fTitle.value.trim() || item.title;
         if (isMistake) {
-          item.topic = fTopic.value;
           item.wrong = fWrong.value.trim();
           item.right = fRight.value.trim();
           item.code = fCode.value;
@@ -284,10 +435,7 @@
       box.append(actions);
 
       root.replaceChildren(box);
-      root.querySelectorAll("textarea").forEach(ta => {
-        autoGrow(ta);
-        ta.addEventListener("input", () => autoGrow(ta));
-      });
+      bindAutoGrow(root);
       fTitle.focus();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }

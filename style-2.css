@@ -204,3 +204,20 @@ textarea.code-input:focus { outline: 2px solid #6cbf8f; border-color: #6cbf8f; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .detail { padding: 22px 18px; }
 }
+
+/* ===== 子题型 ===== */
+.sub-section { margin-top: 22px; }
+.sub-card {
+  border: 1px solid var(--border); border-radius: 14px; background: var(--white);
+  padding: 18px 20px; margin-bottom: 14px;
+}
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; }
+.mini-actions { display: flex; gap: 8px; margin-top: 12px; }
+.mini-btn {
+  border: 1px solid var(--border); background: #fff; color: var(--muted);
+  border-radius: 7px; padding: 6px 13px; font-size: 12.5px;
+  cursor: pointer; font-family: inherit;
+}
+.mini-btn:hover { border-color: #c9d6cd; color: var(--text); }
+.mini-btn.danger { color: var(--red); border-color: #f0d3cf; }
+.mini-btn.danger:hover { background: #fdf3f2; }
