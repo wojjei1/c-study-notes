@@ -164,11 +164,21 @@
     ta.parentNode.insertBefore(wrap, ta);
     wrap.append(pre, ta);
 
+    function setHeight() {
+      const prev = ta.style.height;
+      ta.style.height = "auto";
+      const h = Math.max(ta.scrollHeight, 140);
+      ta.style.setProperty("height", h + "px", "important");
+      ta.scrollLeft = 0;
+      if (prev === "auto") return;
+    }
+
     function refresh() {
       code.innerHTML = highlight(ta.value);
-      ta.style.height = "auto";
-      ta.style.height = Math.max(ta.scrollHeight, 140) + "px";
-      ta.scrollLeft = 0;
+      setHeight();
+      requestAnimationFrame(setHeight);
+      setTimeout(setHeight, 60);
+      setTimeout(setHeight, 200);
     }
 
     ta.addEventListener("input", refresh);
@@ -255,6 +265,7 @@
     });
 
     refresh();
+    window.addEventListener("resize", refresh);
     return { refresh: refresh, textarea: ta };
   }
 
