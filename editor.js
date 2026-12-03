@@ -108,11 +108,9 @@
       code.innerHTML = highlight(ta.value);
       ta.style.height = "auto";
       ta.style.height = Math.max(ta.scrollHeight, 140) + "px";
-      pre.scrollLeft = ta.scrollLeft;
     }
 
     ta.addEventListener("input", refresh);
-    ta.addEventListener("scroll", () => { pre.scrollLeft = ta.scrollLeft; });
 
     ta.addEventListener("keydown", event => {
       const s = ta.selectionStart;
