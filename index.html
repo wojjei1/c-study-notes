@@ -99,6 +99,34 @@
     .field.full { grid-column: 1 / -1; }
     textarea { min-height: 80px; resize: vertical; }
     footer { padding: 24px 0 34px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    /* ===== 代码区 ===== */
+    .code-wrap { margin-top: 12px; }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    pre.code {
+      margin: 0; padding: 10px 12px; border-radius: 8px;
+      background: #1f2a24; color: #e7f2ea;
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 12.5px; line-height: 1.55;
+      overflow-x: auto; white-space: pre;
+    }
+    .code-btn {
+      border: 1px solid #cfe3d7; background: #f4faf6; color: var(--green);
+      border-radius: 7px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+      font-family: inherit;
+    }
+    .code-btn:hover { background: #e6f4eb; }
+    textarea.code-input {
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 12.5px; min-height: 120px; line-height: 1.5;
+      background: #1f2a24; color: #e7f2ea; border: 1px solid #2e3d35;
+    }
+    textarea.code-input:focus { outline: 2px solid #6cbf8f; border-color: #6cbf8f; }
+    .code-actions { display: flex; gap: 8px; margin-top: 8px; }
+
     @media (max-width: 700px) {
       .container { width: min(100% - 28px, 1040px); }
       .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; }
@@ -146,36 +174,12 @@
         </div>
       </div>
       <div class="roadmap">
-        <article class="card">
-          <span class="step">01</span>
-          <h3>基础语法</h3>
-          <p>变量、数据类型、运算符、输入输出与条件判断。</p>
-        </article>
-        <article class="card">
-          <span class="step">02</span>
-          <h3>循环与函数</h3>
-          <p>循环结构、函数定义、参数传递与作用域。</p>
-        </article>
-        <article class="card">
-          <span class="step">03</span>
-          <h3>数组与指针</h3>
-          <p>数组、字符串、指针，以及它们之间的关系。</p>
-        </article>
-        <article class="card">
-          <span class="step">04</span>
-          <h3>结构体与文件</h3>
-          <p>结构体、枚举、文件读写和简单的数据组织。</p>
-        </article>
-        <article class="card">
-          <span class="step">05</span>
-          <h3>动态内存</h3>
-          <p>内存分配与释放，理解常见内存问题。</p>
-        </article>
-        <article class="card">
-          <span class="step">06</span>
-          <h3>小项目练习</h3>
-          <p>通过小项目综合使用知识，逐步提升编程能力。</p>
-        </article>
+        <article class="card"><span class="step">01</span><h3>基础语法</h3><p>变量、数据类型、运算符、输入输出与条件判断。</p></article>
+        <article class="card"><span class="step">02</span><h3>循环与函数</h3><p>循环结构、函数定义、参数传递与作用域。</p></article>
+        <article class="card"><span class="step">03</span><h3>数组与指针</h3><p>数组、字符串、指针，以及它们之间的关系。</p></article>
+        <article class="card"><span class="step">04</span><h3>结构体与文件</h3><p>结构体、枚举、文件读写和简单的数据组织。</p></article>
+        <article class="card"><span class="step">05</span><h3>动态内存</h3><p>内存分配与释放，理解常见内存问题。</p></article>
+        <article class="card"><span class="step">06</span><h3>小项目练习</h3><p>通过小项目综合使用知识，逐步提升编程能力。</p></article>
       </div>
     </section>
 
@@ -183,7 +187,7 @@
       <div class="section-heading">
         <div>
           <h2>错题本</h2>
-          <p>真正踩过的坑，记下来就不会再踩第二次。</p>
+          <p>真正踩过的坑，记下来就不会再踩第二次。每条都能附一段代码。</p>
         </div>
       </div>
 
@@ -218,6 +222,10 @@
           <label class="field" style="margin:0;">
             正确做法
             <textarea name="right" maxlength="300" placeholder="应该怎么写 / 为什么会这样" required></textarea>
+          </label>
+          <label class="field" style="margin:0;">
+            代码（可选，可稍后补）
+            <textarea name="code" class="code-input" placeholder="在这里粘贴代码…"></textarea>
           </label>
           <div><button class="button" type="submit">保存错题</button></div>
         </form>
@@ -310,19 +318,14 @@
         <p style="margin:0 0 14px;color:#78847d;">
           讨论区对所有人开放：可以提问、分享代码片段、记录踩坑过程。发帖需要登录 GitHub 账号。
         </p>
-        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">
-          前往讨论区
-        </a>
+        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">前往讨论区</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    C 学习手记 · 持续记录，持续进步
-  </footer>
+  <footer>C 学习手记 · 持续记录，持续进步</footer>
 
   <script>
-    /* ================= 数据 ================= */
     const recordKey = "c-study-notes";
     const mistakeKey = "c-study-mistakes";
     const tipKey = "c-study-tips";
@@ -335,15 +338,24 @@
     ];
 
     const starterMistakes = [
-      { topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')" },
-      { topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2，展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)" },
-      { topic: "字符串", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'，打印乱码", right: "复制完加一句 *a = '\\0';" },
-      { topic: "字符串", title: "strncpy 多写了一个 0", wrong: "填充循环写 count <= n，比目标长度多写 1 字节", right: "填充条件写 count < n" },
-      { topic: "指针", title: "回文判断镜像下标算错", wrong: "a[r - 1 - i]，r 已经是最后一个下标，再减 1 就错位", right: "a[r - i]，或者用 i < j 双指针" },
-      { topic: "排序与扫描", title: "把数据范围写死了", wrong: "while (... && t <= 5)，把 n 写成固定值 5", right: "while (t < n && a[t] == a[j])" },
-      { topic: "字符串", title: "strtok 重复传串", wrong: "循环里又调用 my_strtok(arr, \".\")，static save 被拉回开头", right: "第一次传串，之后一律传 NULL" },
-      { topic: "输入输出", title: "占位符和类型对不上", wrong: "double 用 %f 读、long long 用 %d 输出", right: "double 用 %lf，long long 用 %lld" },
-      { topic: "工程 / 编译", title: "一个文件两个 main", wrong: "同一个 .c 里留了两个 int main()，编译直接报错", right: "一题一个文件，或只留一个 main" }
+      { topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')",
+        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;" },
+      { topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2 展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)",
+        code: "/* 错 */\n#define ROW RO+2\nint a[ROW * LOW];   // 展开为 RO+2*LOW\n\n/* 对 */\n#define ROW (RO+2)\nint a[ROW * LOW];" },
+      { topic: "字符串", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'", right: "复制完加 *a = '\\0';",
+        code: "char* my_strncat(char* a, const char* b, size_t n)\n{\n    char* ret = a;\n    while (*a) a++;\n    size_t i = 0;\n    while (i < n && b[i]) { a[i] = b[i]; i++; }\n    a[i] = '\\0';          /* 关键 */\n    return ret;\n}" },
+      { topic: "字符串", title: "strncpy 多写了一个 0", wrong: "填充循环写 count <= n，比目标长度多写 1 字节", right: "填充条件写 count < n",
+        code: "while (count < n)      /* 不是 <= */\n{\n    *a++ = '\\0';\n    count++;\n}" },
+      { topic: "指针", title: "回文镜像下标算错", wrong: "a[r - 1 - i]，r 已是最后一个下标，再减 1 就错位", right: "用 i < j 双指针最稳",
+        code: "int i = 0, j = (int)strlen(s) - 1, ok = 1;\nwhile (i < j)\n{\n    if (s[i] != s[j]) { ok = 0; break; }\n    i++; j--;\n}" },
+      { topic: "排序与扫描", title: "把数据范围写死了", wrong: "while (... && t <= 5)，把 n 写成固定值 5", right: "while (t < n && a[t] == a[j])",
+        code: "int j = 0;\nwhile (j < n)\n{\n    int t = j;\n    while (t < n && a[t] == a[j]) t++;\n    /* 处理 j .. t-1 这一段 */\n    j = t;\n}" },
+      { topic: "字符串", title: "strtok 重复传串", wrong: "循环里又调用 my_strtok(arr, \".\")，static save 被拉回开头", right: "第一次传串，之后一律传 NULL",
+        code: "char* p = my_strtok(arr, \".\");          /* 只这一次传串 */\nwhile (p != NULL)\n{\n    printf(\"%s\\n\", p);\n    p = my_strtok(NULL, \".\");              /* 之后都传 NULL */\n}" },
+      { topic: "输入输出", title: "占位符和类型对不上", wrong: "double 用 %f 读、long long 用 %d 输出", right: "double 用 %lf，long long 用 %lld",
+        code: "double d;\nlong long x;\nscanf(\"%lf\", &d);     /* 不是 %f */\nscanf(\"%lld\", &x);    /* 不是 %d */\nprintf(\"%.2f %lld\\n\", d, x);" },
+      { topic: "工程 / 编译", title: "一个文件两个 main", wrong: "同一个 .c 里留了两个 int main()，编译报错", right: "一题一个文件，或只留一个 main",
+        code: "/* 错：同一个文件里出现两次 */\nint main() { ... }\nint main(void) { ... }\n\n/* 对：只保留一个，其余函数改名 */" }
     ];
 
     const starterTips = [
@@ -359,9 +371,7 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
     function save(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
@@ -378,11 +388,104 @@
       return div;
     }
 
-    /* ================= 错题本 ================= */
+    /* ===== 代码区 ===== */
+    function buildCodeArea(item, onSave) {
+      const wrap = document.createElement("div");
+      wrap.className = "code-wrap";
+
+      function showView() {
+        wrap.replaceChildren();
+        if (item.code && item.code.trim() !== "") {
+          const head = document.createElement("div");
+          head.className = "code-head";
+          const label = document.createElement("span");
+          label.textContent = "代码";
+          const btns = document.createElement("span");
+
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "code-btn";
+          edit.textContent = "编辑";
+          edit.addEventListener("click", showEdit);
+
+          const clear = document.createElement("button");
+          clear.type = "button";
+          clear.className = "code-btn";
+          clear.style.marginLeft = "6px";
+          clear.textContent = "清空";
+          clear.addEventListener("click", () => {
+            if (!confirm("清空这段代码？")) return;
+            item.code = "";
+            onSave();
+            showView();
+          });
+
+          btns.append(edit, clear);
+          head.append(label, btns);
+
+          const pre = document.createElement("pre");
+          pre.className = "code";
+          const code = document.createElement("code");
+          code.textContent = item.code;
+          pre.append(code);
+          wrap.append(head, pre);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "code-btn";
+          btn.textContent = "＋ 写代码";
+          btn.addEventListener("click", showEdit);
+          wrap.append(btn);
+        }
+      }
+
+      function showEdit() {
+        wrap.replaceChildren();
+        const ta = document.createElement("textarea");
+        ta.className = "code-input";
+        ta.value = item.code || "";
+        ta.placeholder = "在这里粘贴或输入代码…";
+
+        const actions = document.createElement("div");
+        actions.className = "code-actions";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "button";
+        saveBtn.style.fontSize = "12px";
+        saveBtn.style.padding = "6px 12px";
+        saveBtn.textContent = "保存代码";
+        saveBtn.addEventListener("click", () => {
+          item.code = ta.value;
+          onSave();
+          showView();
+        });
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "code-btn";
+        cancelBtn.textContent = "取消";
+        cancelBtn.addEventListener("click", showView);
+
+        actions.append(saveBtn, cancelBtn);
+        wrap.append(ta, actions);
+        ta.focus();
+      }
+
+      showView();
+      return wrap;
+    }
+
+    /* ===== 错题本 ===== */
+    function persistMistakes() { save(mistakeKey, mistakes); }
+
     function renderMistakes() {
       const list = document.querySelector("#mistake-list");
       list.replaceChildren();
-      if (mistakes.length === 0) { list.append(emptyBox("还没有错题，点上面的「添加一条错题」记下第一条。")); return; }
+      if (mistakes.length === 0) {
+        list.append(emptyBox("还没有错题，点上面的「添加一条错题」记下第一条。"));
+        return;
+      }
 
       mistakes.forEach((item, index) => {
         const card = document.createElement("article");
@@ -403,6 +506,8 @@
         right.className = "right";
         right.textContent = "对：" + item.right;
 
+        const codeArea = buildCodeArea(item, persistMistakes);
+
         const del = document.createElement("button");
         del.className = "del";
         del.type = "button";
@@ -410,11 +515,11 @@
         del.addEventListener("click", () => {
           if (!confirm("删除这条错题？")) return;
           mistakes.splice(index, 1);
-          save(mistakeKey, mistakes);
+          persistMistakes();
           renderMistakes();
         });
 
-        card.append(tag, h3, wrong, right, del);
+        card.append(tag, h3, wrong, right, codeArea, del);
         list.append(card);
       });
     }
@@ -426,19 +531,23 @@
         topic: data.get("topic"),
         title: data.get("title").trim(),
         wrong: data.get("wrong").trim(),
-        right: data.get("right").trim()
+        right: data.get("right").trim(),
+        code: (data.get("code") || "").trim()
       });
-      save(mistakeKey, mistakes);
+      persistMistakes();
       renderMistakes();
       event.currentTarget.reset();
       event.currentTarget.closest("details").open = false;
     });
 
-    /* ================= 学习心得 ================= */
+    /* ===== 学习心得 ===== */
     function renderTips() {
       const list = document.querySelector("#tip-list");
       list.replaceChildren();
-      if (tips.length === 0) { list.append(emptyBox("还没有心得，点上面的「添加一条心得」写第一条。")); return; }
+      if (tips.length === 0) {
+        list.append(emptyBox("还没有心得，点上面的「添加一条心得」写第一条。"));
+        return;
+      }
 
       tips.forEach((item, index) => {
         const card = document.createElement("article");
@@ -473,19 +582,14 @@
     document.querySelector("#tip-form").addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      tips.unshift({
-        title: data.get("title").trim(),
-        content: data.get("content").trim()
-      });
+      tips.unshift({ title: data.get("title").trim(), content: data.get("content").trim() });
       save(tipKey, tips);
       renderTips();
       event.currentTarget.reset();
       event.currentTarget.closest("details").open = false;
     });
 
-    /* ================= 学习记录 ================= */
-    function saveRecords() { save(recordKey, records); }
-
+    /* ===== 学习记录 ===== */
     function renderRecords(query = "") {
       const list = document.querySelector("#record-list");
       const q = query.trim().toLowerCase();
@@ -539,7 +643,7 @@
         date: new Date().toISOString().slice(0, 10),
         content: data.get("content").trim()
       });
-      saveRecords();
+      save(recordKey, records);
       renderRecords(document.querySelector("#search").value);
       event.currentTarget.reset();
     });
