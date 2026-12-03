@@ -144,8 +144,9 @@ pre.code {
 }
 textarea.code-input {
   font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
-  font-size: 13px; line-height: 1.6; min-height: 200px;
+  font-size: 14px; line-height: 1.7; min-height: 120px;
   background: #1f2a24; color: #e7f2ea; border: 1px solid #2e3d35;
+  overflow: hidden; resize: none;
 }
 textarea.code-input:focus { outline: 2px solid #6cbf8f; border-color: #6cbf8f; }
 

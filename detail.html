@@ -189,6 +189,13 @@
       root.replaceChildren(detail);
     }
 
+
+    function autoGrow(el) {
+      el.style.height = "auto";
+      const h = Math.max(el.scrollHeight + 2, 90);
+      el.style.height = h + "px";
+    }
+
     function field(label, control) {
       const wrap = document.createElement("div");
       wrap.className = "field";
@@ -277,6 +284,10 @@
       box.append(actions);
 
       root.replaceChildren(box);
+      root.querySelectorAll("textarea").forEach(ta => {
+        autoGrow(ta);
+        ta.addEventListener("input", () => autoGrow(ta));
+      });
       fTitle.focus();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
