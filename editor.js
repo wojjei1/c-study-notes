@@ -1,5 +1,46 @@
 /* ===== C 代码编辑器：自动配对、自动缩进、高亮、主题 ===== */
 (function () {
+
+  /* ===== 运行时注入样式：不依赖外部 CSS，避免缓存导致错位 ===== */
+  (function injectStyle() {
+    if (document.getElementById("c-editor-style")) return;
+    const s = document.createElement("style");
+    s.id = "c-editor-style";
+    s.textContent = 
+      .editor { position: relative !important; border-radius: 12px !important;
+        border: 1px solid #2e3d35 !important; background: var(--code-bg, #1f2a24) !important;
+        overflow: hidden !important; }
+      .editor pre.highlight, .editor textarea {
+        margin: 0 !important; padding: 14px 16px !important;
+        font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
+        font-size: var(--code-size, 14px) !important;
+        line-height: 1.7 !important; letter-spacing: 0 !important;
+        white-space: pre-wrap !important; overflow-wrap: anywhere !important;
+        word-break: break-word !important; tab-size: 4 !important;
+        box-sizing: border-box !important;
+      }
+      .editor pre.highlight {
+        position: absolute !important; inset: 0 !important;
+        overflow: hidden !important; color: var(--code-fg, #e7f2ea) !important;
+        pointer-events: none !important;
+      }
+      .editor textarea {
+        position: relative !important; display: block !important;
+        width: 100% !important; min-height: 140px !important;
+        border: 0 !important; background: transparent !important;
+        color: transparent !important; caret-color: var(--code-fg, #e7f2ea) !important;
+        resize: none !important; overflow: hidden !important; outline: none !important;
+      }
+      .editor textarea::selection { background: rgba(120,190,155,.28) !important; color: var(--code-fg, #e7f2ea) !important; }
+      .cm-keyword { color: var(--cm-keyword, #7fb3ff) !important; }
+      .cm-string  { color: var(--cm-string, #a5d6a7) !important; }
+      .cm-comment { color: var(--cm-comment, #8a9a91) !important; font-style: italic !important; }
+      .cm-number  { color: var(--cm-number, #ffcc80) !important; }
+      .cm-pre     { color: var(--cm-pre, #c792ea) !important; }
+    ;
+    document.head.append(s);
+  })();
+
   const THEME_KEY = "c-study-theme";
 
   const DEFAULTS = {
@@ -95,9 +136,13 @@
     ta.style.whiteSpace = "pre-wrap";
     ta.style.overflowWrap = "anywhere";
     ta.style.wordBreak = "break-word";
-    ta.style.overflowX = "hidden";
-    ta.style.overflowY = "hidden";
+    ta.style.overflow = "hidden";
     ta.style.letterSpacing = "0";
+    ta.style.fontFamily = 'Consolas, "Cascadia Mono", "Courier New", monospace';
+    ta.style.fontSize = "var(--code-size, 14px)";
+    ta.style.lineHeight = "1.7";
+    ta.style.padding = "14px 16px";
+    ta.style.boxSizing = "border-box";
 
     const wrap = document.createElement("div");
     wrap.className = "editor";
@@ -107,6 +152,11 @@
     pre.style.whiteSpace = "pre-wrap";
     pre.style.overflowWrap = "anywhere";
     pre.style.wordBreak = "break-word";
+    pre.style.fontFamily = 'Consolas, "Cascadia Mono", "Courier New", monospace';
+    pre.style.fontSize = "var(--code-size, 14px)";
+    pre.style.lineHeight = "1.7";
+    pre.style.padding = "14px 16px";
+    pre.style.boxSizing = "border-box";
     pre.setAttribute("aria-hidden", "true");
     const code = document.createElement("code");
     pre.append(code);
@@ -118,6 +168,7 @@
       code.innerHTML = highlight(ta.value);
       ta.style.height = "auto";
       ta.style.height = Math.max(ta.scrollHeight, 140) + "px";
+      ta.scrollLeft = 0;
     }
 
     ta.addEventListener("input", refresh);
