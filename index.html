@@ -18,11 +18,8 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
-      line-height: 1.6;
+      margin: 0; background: var(--background); color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
     .container { width: min(100% - 40px, 1040px); margin: 0 auto; }
@@ -46,9 +43,7 @@
     }
     .button:hover { background: #196c48; }
     section { margin: 38px 0; }
-    .section-heading {
-      display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
-    }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
     h2 { margin: 0; font-size: 22px; }
     .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
     .roadmap, .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -64,13 +59,24 @@
     .card h3 { margin: 12px 0 5px; font-size: 16px; }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
     .tag { color: var(--green); font-weight: 650; font-size: 12px; }
-    .wrong { color: var(--red) !important; }
-    .right { color: var(--green) !important; margin-top: 8px !important; }
-    .del {
-      margin-top: 10px; border: 0; background: none; color: #a0a8a3;
-      font-size: 12px; cursor: pointer; padding: 0; font-family: inherit;
+
+    /* ===== 可点击的小卡片 ===== */
+    .mini-card {
+      cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s;
+      display: flex; flex-direction: column; min-height: 132px;
     }
-    .del:hover { color: var(--red); }
+    .mini-card:hover {
+      border-color: #b7ddc5; transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 132, 91, .08);
+    }
+    .mini-card h3 { margin: 10px 0 6px; font-size: 15.5px; }
+    .preview {
+      color: var(--muted); font-size: 12.5px; margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .hint { margin-top: auto; padding-top: 10px; color: #a4b0a9; font-size: 12px; }
+
     details.panel {
       border: 1px solid var(--border); border-radius: 12px; background: var(--white);
       padding: 12px 18px; margin-bottom: 16px;
@@ -84,8 +90,9 @@
       background: white; color: var(--text); font: inherit; font-size: 14px;
     }
     input:focus, select:focus, textarea:focus { outline: 2px solid #b7ddc5; border-color: var(--green); }
-    #search { max-width: 320px; }
+    textarea { min-height: 80px; resize: vertical; }
     .toolbar { display: flex; gap: 10px; margin-bottom: 15px; }
+    #search { max-width: 320px; }
     .record { min-height: 150px; }
     .record-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
     .record h3 { margin-top: 13px; }
@@ -97,35 +104,55 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
     .field { display: grid; gap: 6px; margin-bottom: 13px; font-size: 13px; font-weight: 650; }
     .field.full { grid-column: 1 / -1; }
-    textarea { min-height: 80px; resize: vertical; }
     footer { padding: 24px 0 34px; color: var(--muted); font-size: 13px; text-align: center; }
 
-    /* ===== 代码区 ===== */
-    .code-wrap { margin-top: 12px; }
-    .code-head {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; color: var(--muted); margin-bottom: 6px;
-    }
+    /* ===== 代码 ===== */
     pre.code {
-      margin: 0; padding: 10px 12px; border-radius: 8px;
+      margin: 0; padding: 12px 14px; border-radius: 10px;
       background: #1f2a24; color: #e7f2ea;
       font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
-      font-size: 12.5px; line-height: 1.55;
-      overflow-x: auto; white-space: pre;
+      font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre;
     }
-    .code-btn {
-      border: 1px solid #cfe3d7; background: #f4faf6; color: var(--green);
-      border-radius: 7px; padding: 4px 10px; font-size: 12px; cursor: pointer;
-      font-family: inherit;
-    }
-    .code-btn:hover { background: #e6f4eb; }
     textarea.code-input {
       font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
-      font-size: 12.5px; min-height: 120px; line-height: 1.5;
+      font-size: 13px; line-height: 1.6; min-height: 160px;
       background: #1f2a24; color: #e7f2ea; border: 1px solid #2e3d35;
     }
     textarea.code-input:focus { outline: 2px solid #6cbf8f; border-color: #6cbf8f; }
-    .code-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* ===== 详情弹窗 ===== */
+    .modal {
+      position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+      background: rgba(18, 28, 23, .48); padding: 22px;
+    }
+    .modal[hidden] { display: none; }
+    .modal-box {
+      position: relative; width: min(780px, 100%); max-height: 88vh; overflow: auto;
+      background: var(--white); border-radius: 18px; padding: 26px 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+    }
+    .modal-close {
+      position: absolute; right: 14px; top: 10px; border: 0; background: none;
+      font-size: 24px; line-height: 1; color: #9aa8a0; cursor: pointer;
+    }
+    .modal-close:hover { color: var(--red); }
+    .modal h3 { margin: 8px 0 16px; font-size: 21px; }
+    .modal .label { font-size: 12.5px; color: var(--muted); margin: 16px 0 6px; font-weight: 650; }
+    .modal .wrong { color: var(--red); }
+    .modal .right { color: var(--green); }
+    .modal .text { font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .modal textarea { font-size: 14.5px; }
+    .modal .actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+    .btn-ghost {
+      background: #fff; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 15px; font: inherit; font-size: 14px; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: #c9d6cd; color: var(--text); }
+    .btn-danger {
+      background: #fff; color: var(--red); border: 1px solid #f0d3cf;
+      border-radius: 9px; padding: 9px 15px; font: inherit; font-size: 14px; cursor: pointer;
+    }
+    .btn-danger:hover { background: #fdf3f2; }
 
     @media (max-width: 700px) {
       .container { width: min(100% - 28px, 1040px); }
@@ -136,6 +163,7 @@
       .form-grid, .mini-form .row { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .section-heading { align-items: flex-start; flex-direction: column; }
+      .modal-box { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -168,10 +196,7 @@
 
     <section id="roadmap">
       <div class="section-heading">
-        <div>
-          <h2>学习路线</h2>
-          <p>循序渐进，边学边练。</p>
-        </div>
+        <div><h2>学习路线</h2><p>循序渐进，边学边练。</p></div>
       </div>
       <div class="roadmap">
         <article class="card"><span class="step">01</span><h3>基础语法</h3><p>变量、数据类型、运算符、输入输出与条件判断。</p></article>
@@ -187,7 +212,7 @@
       <div class="section-heading">
         <div>
           <h2>错题本</h2>
-          <p>真正踩过的坑，记下来就不会再踩第二次。每条都能附一段代码。</p>
+          <p>点任意一张卡片打开详情，代码在宽屏里看更清楚。</p>
         </div>
       </div>
 
@@ -217,15 +242,11 @@
           </div>
           <label class="field" style="margin:0;">
             我错在哪
-            <textarea name="wrong" maxlength="300" placeholder="当时的错误写法 / 现象" required></textarea>
+            <textarea name="wrong" maxlength="600" placeholder="当时的错误写法 / 现象" required></textarea>
           </label>
           <label class="field" style="margin:0;">
             正确做法
-            <textarea name="right" maxlength="300" placeholder="应该怎么写 / 为什么会这样" required></textarea>
-          </label>
-          <label class="field" style="margin:0;">
-            代码（可选，可稍后补）
-            <textarea name="code" class="code-input" placeholder="在这里粘贴代码…"></textarea>
+            <textarea name="right" maxlength="600" placeholder="应该怎么写 / 为什么会这样" required></textarea>
           </label>
           <div><button class="button" type="submit">保存错题</button></div>
         </form>
@@ -238,7 +259,7 @@
       <div class="section-heading">
         <div>
           <h2>学习心得</h2>
-          <p>比记语法更重要的，是这些习惯。</p>
+          <p>点卡片查看全文。</p>
         </div>
       </div>
 
@@ -251,7 +272,7 @@
           </label>
           <label class="field" style="margin:0;">
             内容
-            <textarea name="content" maxlength="300" placeholder="这条心得具体是什么？" required></textarea>
+            <textarea name="content" maxlength="600" placeholder="这条心得具体是什么？" required></textarea>
           </label>
           <div><button class="button" type="submit">保存心得</button></div>
         </form>
@@ -262,10 +283,7 @@
 
     <section id="records">
       <div class="section-heading">
-        <div>
-          <h2>学习记录</h2>
-          <p>查找主题，回顾学过的内容。</p>
-        </div>
+        <div><h2>学习记录</h2><p>查找主题，回顾学过的内容。</p></div>
       </div>
       <div class="toolbar">
         <input id="search" type="search" placeholder="搜索标题、主题或内容…" aria-label="搜索学习记录">
@@ -275,10 +293,7 @@
 
     <section id="add-record">
       <div class="section-heading">
-        <div>
-          <h2>新增学习记录</h2>
-          <p>记录会保存在当前浏览器中。</p>
-        </div>
+        <div><h2>新增学习记录</h2><p>记录会保存在当前浏览器中。</p></div>
       </div>
       <form id="record-form" class="form-card">
         <div class="form-grid">
@@ -309,10 +324,7 @@
 
     <section id="share">
       <div class="section-heading">
-        <div>
-          <h2>分享经验</h2>
-          <p>在 GitHub 讨论区发帖，和大家交流学习方法、代码练习和踩坑经验。</p>
-        </div>
+        <div><h2>分享经验</h2><p>在 GitHub 讨论区发帖，和大家交流学习方法、代码练习和踩坑经验。</p></div>
       </div>
       <div class="form-card">
         <p style="margin:0 0 14px;color:#78847d;">
@@ -324,6 +336,14 @@
   </main>
 
   <footer>C 学习手记 · 持续记录，持续进步</footer>
+
+  <!-- 详情弹窗 -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" aria-label="关闭">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 
   <script>
     const recordKey = "c-study-notes";
@@ -344,18 +364,12 @@
         code: "/* 错 */\n#define ROW RO+2\nint a[ROW * LOW];   // 展开为 RO+2*LOW\n\n/* 对 */\n#define ROW (RO+2)\nint a[ROW * LOW];" },
       { topic: "字符串", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'", right: "复制完加 *a = '\\0';",
         code: "char* my_strncat(char* a, const char* b, size_t n)\n{\n    char* ret = a;\n    while (*a) a++;\n    size_t i = 0;\n    while (i < n && b[i]) { a[i] = b[i]; i++; }\n    a[i] = '\\0';          /* 关键 */\n    return ret;\n}" },
-      { topic: "字符串", title: "strncpy 多写了一个 0", wrong: "填充循环写 count <= n，比目标长度多写 1 字节", right: "填充条件写 count < n",
-        code: "while (count < n)      /* 不是 <= */\n{\n    *a++ = '\\0';\n    count++;\n}" },
       { topic: "指针", title: "回文镜像下标算错", wrong: "a[r - 1 - i]，r 已是最后一个下标，再减 1 就错位", right: "用 i < j 双指针最稳",
         code: "int i = 0, j = (int)strlen(s) - 1, ok = 1;\nwhile (i < j)\n{\n    if (s[i] != s[j]) { ok = 0; break; }\n    i++; j--;\n}" },
       { topic: "排序与扫描", title: "把数据范围写死了", wrong: "while (... && t <= 5)，把 n 写成固定值 5", right: "while (t < n && a[t] == a[j])",
         code: "int j = 0;\nwhile (j < n)\n{\n    int t = j;\n    while (t < n && a[t] == a[j]) t++;\n    /* 处理 j .. t-1 这一段 */\n    j = t;\n}" },
-      { topic: "字符串", title: "strtok 重复传串", wrong: "循环里又调用 my_strtok(arr, \".\")，static save 被拉回开头", right: "第一次传串，之后一律传 NULL",
-        code: "char* p = my_strtok(arr, \".\");          /* 只这一次传串 */\nwhile (p != NULL)\n{\n    printf(\"%s\\n\", p);\n    p = my_strtok(NULL, \".\");              /* 之后都传 NULL */\n}" },
       { topic: "输入输出", title: "占位符和类型对不上", wrong: "double 用 %f 读、long long 用 %d 输出", right: "double 用 %lf，long long 用 %lld",
-        code: "double d;\nlong long x;\nscanf(\"%lf\", &d);     /* 不是 %f */\nscanf(\"%lld\", &x);    /* 不是 %d */\nprintf(\"%.2f %lld\\n\", d, x);" },
-      { topic: "工程 / 编译", title: "一个文件两个 main", wrong: "同一个 .c 里留了两个 int main()，编译报错", right: "一题一个文件，或只留一个 main",
-        code: "/* 错：同一个文件里出现两次 */\nint main() { ... }\nint main(void) { ... }\n\n/* 对：只保留一个，其余函数改名 */" }
+        code: "double d;\nlong long x;\nscanf(\"%lf\", &d);     /* 不是 %f */\nscanf(\"%lld\", &x);    /* 不是 %d */\nprintf(\"%.2f %lld\\n\", d, x);" }
     ];
 
     const starterTips = [
@@ -388,95 +402,26 @@
       return div;
     }
 
-    /* ===== 代码区 ===== */
-    function buildCodeArea(item, onSave) {
-      const wrap = document.createElement("div");
-      wrap.className = "code-wrap";
+    /* ================= 弹窗 ================= */
+    const modal = document.querySelector("#modal");
+    const modalBody = document.querySelector("#modal-body");
 
-      function showView() {
-        wrap.replaceChildren();
-        if (item.code && item.code.trim() !== "") {
-          const head = document.createElement("div");
-          head.className = "code-head";
-          const label = document.createElement("span");
-          label.textContent = "代码";
-          const btns = document.createElement("span");
-
-          const edit = document.createElement("button");
-          edit.type = "button";
-          edit.className = "code-btn";
-          edit.textContent = "编辑";
-          edit.addEventListener("click", showEdit);
-
-          const clear = document.createElement("button");
-          clear.type = "button";
-          clear.className = "code-btn";
-          clear.style.marginLeft = "6px";
-          clear.textContent = "清空";
-          clear.addEventListener("click", () => {
-            if (!confirm("清空这段代码？")) return;
-            item.code = "";
-            onSave();
-            showView();
-          });
-
-          btns.append(edit, clear);
-          head.append(label, btns);
-
-          const pre = document.createElement("pre");
-          pre.className = "code";
-          const code = document.createElement("code");
-          code.textContent = item.code;
-          pre.append(code);
-          wrap.append(head, pre);
-        } else {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "code-btn";
-          btn.textContent = "＋ 写代码";
-          btn.addEventListener("click", showEdit);
-          wrap.append(btn);
-        }
-      }
-
-      function showEdit() {
-        wrap.replaceChildren();
-        const ta = document.createElement("textarea");
-        ta.className = "code-input";
-        ta.value = item.code || "";
-        ta.placeholder = "在这里粘贴或输入代码…";
-
-        const actions = document.createElement("div");
-        actions.className = "code-actions";
-
-        const saveBtn = document.createElement("button");
-        saveBtn.type = "button";
-        saveBtn.className = "button";
-        saveBtn.style.fontSize = "12px";
-        saveBtn.style.padding = "6px 12px";
-        saveBtn.textContent = "保存代码";
-        saveBtn.addEventListener("click", () => {
-          item.code = ta.value;
-          onSave();
-          showView();
-        });
-
-        const cancelBtn = document.createElement("button");
-        cancelBtn.type = "button";
-        cancelBtn.className = "code-btn";
-        cancelBtn.textContent = "取消";
-        cancelBtn.addEventListener("click", showView);
-
-        actions.append(saveBtn, cancelBtn);
-        wrap.append(ta, actions);
-        ta.focus();
-      }
-
-      showView();
-      return wrap;
+    function openModal(build) {
+      modalBody.replaceChildren();
+      build(modalBody);
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
     }
+    function closeModal() {
+      modal.hidden = true;
+      modalBody.replaceChildren();
+      document.body.style.overflow = "";
+    }
+    modal.querySelector(".modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
 
-    /* ===== 错题本 ===== */
+    /* ================= 错题本 ================= */
     function persistMistakes() { save(mistakeKey, mistakes); }
 
     function renderMistakes() {
@@ -489,7 +434,8 @@
 
       mistakes.forEach((item, index) => {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card mini-card";
+        card.tabIndex = 0;
 
         const tag = document.createElement("span");
         tag.className = "tag";
@@ -498,29 +444,169 @@
         const h3 = document.createElement("h3");
         h3.textContent = item.title;
 
-        const wrong = document.createElement("p");
-        wrong.className = "wrong";
-        wrong.textContent = "错：" + item.wrong;
+        const preview = document.createElement("p");
+        preview.className = "preview";
+        preview.textContent = item.wrong;
 
-        const right = document.createElement("p");
-        right.className = "right";
-        right.textContent = "对：" + item.right;
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = (item.code && item.code.trim()) ? "点开查看代码 →" : "点开查看详情 →";
 
-        const codeArea = buildCodeArea(item, persistMistakes);
+        card.append(tag, h3, preview, hint);
+        card.addEventListener("click", () => openMistakeDetail(index));
+        card.addEventListener("keydown", event => { if (event.key === "Enter") openMistakeDetail(index); });
+        list.append(card);
+      });
+    }
 
-        const del = document.createElement("button");
-        del.className = "del";
-        del.type = "button";
-        del.textContent = "删除";
-        del.addEventListener("click", () => {
+    function openMistakeDetail(index) {
+      const item = mistakes[index];
+
+      openModal(body => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.topic;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+
+        const l1 = document.createElement("div");
+        l1.className = "label";
+        l1.textContent = "错在哪";
+
+        const pWrong = document.createElement("div");
+        pWrong.className = "text wrong";
+        pWrong.textContent = item.wrong;
+
+        const l2 = document.createElement("div");
+        l2.className = "label";
+        l2.textContent = "正确做法";
+
+        const pRight = document.createElement("div");
+        pRight.className = "text right";
+        pRight.textContent = item.right;
+
+        const l3 = document.createElement("div");
+        l3.className = "label";
+        l3.textContent = "代码";
+
+        const codeWrap = document.createElement("div");
+        if (item.code && item.code.trim()) {
+          const pre = document.createElement("pre");
+          pre.className = "code";
+          const code = document.createElement("code");
+          code.textContent = item.code;
+          pre.append(code);
+          codeWrap.append(pre);
+        } else {
+          const p = document.createElement("div");
+          p.className = "text";
+          p.style.color = "#a4b0a9";
+          p.textContent = "（还没有代码）";
+          codeWrap.append(p);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "button";
+        editBtn.textContent = "编辑";
+        editBtn.addEventListener("click", () => openMistakeEditor(index));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
           if (!confirm("删除这条错题？")) return;
           mistakes.splice(index, 1);
           persistMistakes();
           renderMistakes();
+          closeModal();
         });
 
-        card.append(tag, h3, wrong, right, codeArea, del);
-        list.append(card);
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "btn-ghost";
+        closeBtn.textContent = "关闭";
+        closeBtn.addEventListener("click", closeModal);
+
+        actions.append(editBtn, delBtn, closeBtn);
+        body.append(tag, h3, l1, pWrong, l2, pRight, l3, codeWrap, actions);
+      });
+    }
+
+    function openMistakeEditor(index) {
+      const item = mistakes[index];
+
+      openModal(body => {
+        const h3 = document.createElement("h3");
+        h3.textContent = "编辑错题";
+
+        const fTopic = document.createElement("select");
+        ["基础语法","循环与函数","数组","指针","字符串","排序与扫描","DP","输入输出","工程 / 编译","其他"]
+          .forEach(t => {
+            const o = document.createElement("option");
+            o.textContent = t;
+            if (t === item.topic) o.selected = true;
+            fTopic.append(o);
+          });
+
+        const fTitle = document.createElement("input");
+        fTitle.type = "text";
+        fTitle.value = item.title;
+
+        const fWrong = document.createElement("textarea");
+        fWrong.value = item.wrong;
+
+        const fRight = document.createElement("textarea");
+        fRight.value = item.right;
+
+        const fCode = document.createElement("textarea");
+        fCode.className = "code-input";
+        fCode.value = item.code || "";
+        fCode.placeholder = "在这里粘贴代码…（可留空）";
+
+        function field(label, control) {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          wrap.style.margin = "0 0 14px";
+          const lab = document.createElement("span");
+          lab.textContent = label;
+          wrap.append(lab, control);
+          return wrap;
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "button";
+        saveBtn.textContent = "保存";
+        saveBtn.addEventListener("click", () => {
+          item.topic = fTopic.value;
+          item.title = fTitle.value.trim() || item.title;
+          item.wrong = fWrong.value.trim();
+          item.right = fRight.value.trim();
+          item.code = fCode.value;
+          persistMistakes();
+          renderMistakes();
+          openMistakeDetail(index);
+        });
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn-ghost";
+        cancelBtn.textContent = "取消";
+        cancelBtn.addEventListener("click", () => openMistakeDetail(index));
+
+        actions.append(saveBtn, cancelBtn);
+        body.append(h3, field("分类", fTopic), field("标题", fTitle),
+                    field("我错在哪", fWrong), field("正确做法", fRight),
+                    field("代码", fCode), actions);
       });
     }
 
@@ -532,7 +618,7 @@
         title: data.get("title").trim(),
         wrong: data.get("wrong").trim(),
         right: data.get("right").trim(),
-        code: (data.get("code") || "").trim()
+        code: ""
       });
       persistMistakes();
       renderMistakes();
@@ -540,7 +626,7 @@
       event.currentTarget.closest("details").open = false;
     });
 
-    /* ===== 学习心得 ===== */
+    /* ================= 学习心得 ================= */
     function renderTips() {
       const list = document.querySelector("#tip-list");
       list.replaceChildren();
@@ -551,7 +637,8 @@
 
       tips.forEach((item, index) => {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card mini-card";
+        card.tabIndex = 0;
 
         const step = document.createElement("span");
         step.className = "step";
@@ -560,22 +647,110 @@
         const h3 = document.createElement("h3");
         h3.textContent = item.title;
 
-        const p = document.createElement("p");
+        const preview = document.createElement("p");
+        preview.className = "preview";
+        preview.textContent = item.content;
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = "点开查看全文 →";
+
+        card.append(step, h3, preview, hint);
+        card.addEventListener("click", () => openTipDetail(index));
+        card.addEventListener("keydown", event => { if (event.key === "Enter") openTipDetail(index); });
+        list.append(card);
+      });
+    }
+
+    function openTipDetail(index) {
+      const item = tips[index];
+
+      openModal(body => {
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+
+        const p = document.createElement("div");
+        p.className = "text";
         p.textContent = item.content;
 
-        const del = document.createElement("button");
-        del.className = "del";
-        del.type = "button";
-        del.textContent = "删除";
-        del.addEventListener("click", () => {
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "button";
+        editBtn.textContent = "编辑";
+        editBtn.addEventListener("click", () => openTipEditor(index));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
           if (!confirm("删除这条心得？")) return;
           tips.splice(index, 1);
           save(tipKey, tips);
           renderTips();
+          closeModal();
         });
 
-        card.append(step, h3, p, del);
-        list.append(card);
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "btn-ghost";
+        closeBtn.textContent = "关闭";
+        closeBtn.addEventListener("click", closeModal);
+
+        actions.append(editBtn, delBtn, closeBtn);
+        body.append(h3, p, actions);
+      });
+    }
+
+    function openTipEditor(index) {
+      const item = tips[index];
+      openModal(body => {
+        const h3 = document.createElement("h3");
+        h3.textContent = "编辑心得";
+
+        const fTitle = document.createElement("input");
+        fTitle.type = "text";
+        fTitle.value = item.title;
+
+        const fContent = document.createElement("textarea");
+        fContent.value = item.content;
+
+        function field(label, control) {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          wrap.style.margin = "0 0 14px";
+          const lab = document.createElement("span");
+          lab.textContent = label;
+          wrap.append(lab, control);
+          return wrap;
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "button";
+        saveBtn.textContent = "保存";
+        saveBtn.addEventListener("click", () => {
+          item.title = fTitle.value.trim() || item.title;
+          item.content = fContent.value.trim();
+          save(tipKey, tips);
+          renderTips();
+          openTipDetail(index);
+        });
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn-ghost";
+        cancelBtn.textContent = "取消";
+        cancelBtn.addEventListener("click", () => openTipDetail(index));
+
+        actions.append(saveBtn, cancelBtn);
+        body.append(h3, field("标题", fTitle), field("内容", fContent), actions);
       });
     }
 
@@ -589,7 +764,7 @@
       event.currentTarget.closest("details").open = false;
     });
 
-    /* ===== 学习记录 ===== */
+    /* ================= 学习记录 ================= */
     function renderRecords(query = "") {
       const list = document.querySelector("#record-list");
       const q = query.trim().toLowerCase();
