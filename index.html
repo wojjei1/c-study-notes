@@ -14,6 +14,7 @@
       --border: #e6ebe7;
       --background: #f7f9f7;
       --white: #ffffff;
+      --red: #c0392b;
     }
     * { box-sizing: border-box; }
     body {
@@ -29,7 +30,7 @@
     .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { font-size: 19px; font-weight: 750; letter-spacing: 0.3px; }
     .brand span { color: var(--green); }
-    .nav-links { display: flex; gap: 26px; color: var(--muted); font-size: 14px; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
     .nav-links a:hover { color: var(--green); }
     .hero {
       margin: 34px 0; padding: 52px; border: 1px solid #e3eee6; border-radius: 20px;
@@ -51,8 +52,10 @@
     h2 { margin: 0; font-size: 22px; }
     .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
     .roadmap, .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card, .form-card { border: 1px solid var(--border); border-radius: 13px; background: var(--white); }
-    .card { padding: 19px; }
+    .card, .form-card {
+      border: 1px solid var(--border); border-radius: 13px; background: var(--white); padding: 19px;
+    }
+    .form-card { padding: 22px; }
     .step {
       display: inline-grid; width: 28px; height: 28px; place-items: center;
       border-radius: 8px; background: var(--green-light); color: var(--green);
@@ -60,35 +63,49 @@
     }
     .card h3 { margin: 12px 0 5px; font-size: 16px; }
     .card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .toolbar { display: flex; gap: 10px; margin-bottom: 15px; }
+    .tag { color: var(--green); font-weight: 650; font-size: 12px; }
+    .wrong { color: var(--red) !important; }
+    .right { color: var(--green) !important; margin-top: 8px !important; }
+    .del {
+      margin-top: 10px; border: 0; background: none; color: #a0a8a3;
+      font-size: 12px; cursor: pointer; padding: 0; font-family: inherit;
+    }
+    .del:hover { color: var(--red); }
+    details.panel {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--white);
+      padding: 12px 18px; margin-bottom: 16px;
+    }
+    details.panel summary { cursor: pointer; font-weight: 650; color: var(--green); font-size: 14px; }
+    details.panel[open] summary { margin-bottom: 12px; }
+    .mini-form { display: grid; gap: 10px; }
+    .mini-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
       background: white; color: var(--text); font: inherit; font-size: 14px;
     }
     input:focus, select:focus, textarea:focus { outline: 2px solid #b7ddc5; border-color: var(--green); }
     #search { max-width: 320px; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 15px; }
     .record { min-height: 150px; }
     .record-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
-    .tag { color: var(--green); font-weight: 650; }
     .record h3 { margin-top: 13px; }
     .record .content { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .form-card { padding: 22px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .field { display: grid; gap: 6px; margin-bottom: 13px; font-size: 13px; font-weight: 650; }
-    .field.full { grid-column: 1 / -1; }
-    textarea { min-height: 110px; resize: vertical; }
     .empty {
       grid-column: 1 / -1; padding: 30px; border: 1px dashed var(--border);
       border-radius: 12px; color: var(--muted); text-align: center;
     }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 6px; margin-bottom: 13px; font-size: 13px; font-weight: 650; }
+    .field.full { grid-column: 1 / -1; }
+    textarea { min-height: 80px; resize: vertical; }
     footer { padding: 24px 0 34px; color: var(--muted); font-size: 13px; text-align: center; }
     @media (max-width: 700px) {
       .container { width: min(100% - 28px, 1040px); }
       .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; }
-      .nav-links { flex-wrap: wrap; gap: 10px 18px; }
+      .nav-links { gap: 10px 16px; }
       .hero { padding: 32px 24px; }
       .roadmap, .records { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .mini-form .row { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .section-heading { align-items: flex-start; flex-direction: column; }
     }
@@ -169,70 +186,44 @@
           <p>真正踩过的坑，记下来就不会再踩第二次。</p>
         </div>
       </div>
-      <div class="roadmap">
-        <article class="card">
-          <span class="tag">扫雷 · 分支</span>
-          <h3>把 = 写成了 ==</h3>
-          <p style="color:#c0392b;">错：if (mine[x][y] = '0')　这是赋值，条件恒为真</p>
-          <p style="color:#23845b;margin-top:8px;">对：if (mine[x][y] == '0')</p>
-        </article>
 
-        <article class="card">
-          <span class="tag">宏定义</span>
-          <h3>宏没加括号</h3>
-          <p style="color:#c0392b;">错：#define ROW RO+2　展开成 ROW*LOW 变成 RO+2*LOW</p>
-          <p style="color:#23845b;margin-top:8px;">对：#define ROW (RO+2)</p>
-        </article>
+      <details class="panel">
+        <summary>＋ 添加一条错题</summary>
+        <form id="mistake-form" class="mini-form">
+          <div class="row">
+            <label class="field" style="margin:0;">
+              分类
+              <select name="topic">
+                <option>基础语法</option>
+                <option>循环与函数</option>
+                <option>数组</option>
+                <option>指针</option>
+                <option>字符串</option>
+                <option>排序与扫描</option>
+                <option>DP</option>
+                <option>输入输出</option>
+                <option>工程 / 编译</option>
+                <option>其他</option>
+              </select>
+            </label>
+            <label class="field" style="margin:0;">
+              一句话标题
+              <input name="title" type="text" maxlength="40" placeholder="例如：把 = 写成了 ==" required>
+            </label>
+          </div>
+          <label class="field" style="margin:0;">
+            我错在哪
+            <textarea name="wrong" maxlength="300" placeholder="当时的错误写法 / 现象" required></textarea>
+          </label>
+          <label class="field" style="margin:0;">
+            正确做法
+            <textarea name="right" maxlength="300" placeholder="应该怎么写 / 为什么会这样" required></textarea>
+          </label>
+          <div><button class="button" type="submit">保存错题</button></div>
+        </form>
+      </details>
 
-        <article class="card">
-          <span class="tag">字符串函数</span>
-          <h3>strncat 忘了补结尾</h3>
-          <p style="color:#c0392b;">错：复制完直接 return，结果串没有 '\0'，打印出乱码</p>
-          <p style="color:#23845b;margin-top:8px;">对：复制完加一句 *a = '\0';</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">边界</span>
-          <h3>strncpy 多写了一个 0</h3>
-          <p style="color:#c0392b;">错：填充循环写 count &lt;= n，比目标长度多写 1 字节</p>
-          <p style="color:#23845b;margin-top:8px;">对：填充条件写 count &lt; n</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">双指针</span>
-          <h3>回文判断镜像下标算错</h3>
-          <p style="color:#c0392b;">错：a[r - 1 - i]　r 已经是最后一个下标，又减 1 就错位了</p>
-          <p style="color:#23845b;margin-top:8px;">对：a[r - i]，或者干脆用 i &lt; j 两个指针</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">排序 + 扫描</span>
-          <h3>把数据范围写死了</h3>
-          <p style="color:#c0392b;">错：while (... &amp;&amp; t &lt;= 5)　把 n 写成了固定值 5</p>
-          <p style="color:#23845b;margin-top:8px;">对：while (t &lt; n &amp;&amp; a[t] == a[j])</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">strtok</span>
-          <h3>重复传串，进度被重置</h3>
-          <p style="color:#c0392b;">错：循环里又调用了一次 my_strtok(arr, ".")，static save 被拉回开头</p>
-          <p style="color:#23845b;margin-top:8px;">对：第一次传串，之后一律传 NULL</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">输入输出</span>
-          <h3>占位符和类型对不上</h3>
-          <p style="color:#c0392b;">错：double 用 %f 读、long long 用 %d 输出</p>
-          <p style="color:#23845b;margin-top:8px;">对：double 用 %lf，long long 用 %lld</p>
-        </article>
-
-        <article class="card">
-          <span class="tag">工程</span>
-          <h3>一个文件里有两个 main</h3>
-          <p style="color:#c0392b;">错：同一个 .c 里留了两个 int main()，编译直接报错</p>
-          <p style="color:#23845b;margin-top:8px;">对：一题一个文件，或只留一个 main</p>
-        </article>
-      </div>
+      <div id="mistake-list" class="roadmap" aria-live="polite"></div>
     </section>
 
     <section id="tips">
@@ -242,38 +233,23 @@
           <p>比记语法更重要的，是这些习惯。</p>
         </div>
       </div>
-      <div class="roadmap">
-        <article class="card">
-          <span class="step">01</span>
-          <h3>写完先盯等号</h3>
-          <p>== 和 = 我已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。</p>
-        </article>
-        <article class="card">
-          <span class="step">02</span>
-          <h3>输出格式也是分</h3>
-          <p>蓝桥杯逐字符比对，多一个空格、少一个换行都是 0 分，照抄样例格式。</p>
-        </article>
-        <article class="card">
-          <span class="step">03</span>
-          <h3>先想复杂度</h3>
-          <p>n 到 10 的 6 次方就别写双重循环，暴力只够拿部分分。</p>
-        </article>
-        <article class="card">
-          <span class="step">04</span>
-          <h3>排序 + 扫描是万能模板</h3>
-          <p>众数、合并区间、去重、中位数，本质都是排完序再扫一遍。</p>
-        </article>
-        <article class="card">
-          <span class="step">05</span>
-          <h3>DP 先想“依赖谁”</h3>
-          <p>数字三角形依赖下一行，所以从最底层往上算，循环方向由依赖关系决定。</p>
-        </article>
-        <article class="card">
-          <span class="step">06</span>
-          <h3>报错只看第一行</h3>
-          <p>编译器第一个错误往往是真的，后面的多半是连锁反应，先修第一个。</p>
-        </article>
-      </div>
+
+      <details class="panel">
+        <summary>＋ 添加一条心得</summary>
+        <form id="tip-form" class="mini-form">
+          <label class="field" style="margin:0;">
+            标题
+            <input name="title" type="text" maxlength="40" placeholder="例如：先想复杂度" required>
+          </label>
+          <label class="field" style="margin:0;">
+            内容
+            <textarea name="content" maxlength="300" placeholder="这条心得具体是什么？" required></textarea>
+          </label>
+          <div><button class="button" type="submit">保存心得</button></div>
+        </form>
+      </details>
+
+      <div id="tip-list" class="roadmap" aria-live="polite"></div>
     </section>
 
     <section id="records">
@@ -287,23 +263,6 @@
         <input id="search" type="search" placeholder="搜索标题、主题或内容…" aria-label="搜索学习记录">
       </div>
       <div id="record-list" class="records" aria-live="polite"></div>
-    </section>
-
-    <section id="share">
-      <div class="section-heading">
-        <div>
-          <h2>分享经验</h2>
-          <p>在 GitHub 讨论区发帖，和大家交流学习方法、代码练习和踩坑经验。</p>
-        </div>
-      </div>
-      <div class="form-card">
-        <p style="margin:0 0 14px;color:#78847d;">
-          讨论区对所有人开放：可以提问、分享代码片段、记录踩坑过程。发帖需要登录 GitHub 账号。
-        </p>
-        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">
-          前往讨论区
-        </a>
-      </div>
     </section>
 
     <section id="add-record">
@@ -339,6 +298,23 @@
         <button class="button" type="submit">保存记录</button>
       </form>
     </section>
+
+    <section id="share">
+      <div class="section-heading">
+        <div>
+          <h2>分享经验</h2>
+          <p>在 GitHub 讨论区发帖，和大家交流学习方法、代码练习和踩坑经验。</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <p style="margin:0 0 14px;color:#78847d;">
+          讨论区对所有人开放：可以提问、分享代码片段、记录踩坑过程。发帖需要登录 GitHub 账号。
+        </p>
+        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">
+          前往讨论区
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -346,54 +322,180 @@
   </footer>
 
   <script>
-    const storageKey = "c-study-notes";
+    /* ================= 数据 ================= */
+    const recordKey = "c-study-notes";
+    const mistakeKey = "c-study-mistakes";
+    const tipKey = "c-study-tips";
+
     const starterRecords = [
-      {
-        title: "从小程序开始练习",
-        topic: "学习方法",
-        date: "2026-12-03",
-        content: "学完一个知识点后，尝试写一个小程序验证理解。遇到问题时，先读编译器提示，再缩小问题范围。"
-      },
-      {
-        title: "整理容易混淆的概念",
-        topic: "基础语法",
-        date: "2026-12-02",
-        content: "把容易混淆的语法记下来，配上短小的代码例子。隔几天重新做一次练习，比只看笔记更容易发现遗漏。"
-      }
+      { title: "从小程序开始练习", topic: "学习方法", date: "2026-12-03",
+        content: "学完一个知识点后，尝试写一个小程序验证理解。遇到问题时，先读编译器提示，再缩小问题范围。" },
+      { title: "整理容易混淆的概念", topic: "基础语法", date: "2026-12-02",
+        content: "把容易混淆的语法记下来，配上短小的代码例子。隔几天重新做一次练习，比只看笔记更容易发现遗漏。" }
     ];
 
-    function loadRecords() {
+    const starterMistakes = [
+      { topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')" },
+      { topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2，展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)" },
+      { topic: "字符串", title: "strncat 忘了补结尾", wrong: "复制完直接 return，结果串没有 '\\0'，打印乱码", right: "复制完加一句 *a = '\\0';" },
+      { topic: "字符串", title: "strncpy 多写了一个 0", wrong: "填充循环写 count <= n，比目标长度多写 1 字节", right: "填充条件写 count < n" },
+      { topic: "指针", title: "回文判断镜像下标算错", wrong: "a[r - 1 - i]，r 已经是最后一个下标，再减 1 就错位", right: "a[r - i]，或者用 i < j 双指针" },
+      { topic: "排序与扫描", title: "把数据范围写死了", wrong: "while (... && t <= 5)，把 n 写成固定值 5", right: "while (t < n && a[t] == a[j])" },
+      { topic: "字符串", title: "strtok 重复传串", wrong: "循环里又调用 my_strtok(arr, \".\")，static save 被拉回开头", right: "第一次传串，之后一律传 NULL" },
+      { topic: "输入输出", title: "占位符和类型对不上", wrong: "double 用 %f 读、long long 用 %d 输出", right: "double 用 %lf，long long 用 %lld" },
+      { topic: "工程 / 编译", title: "一个文件两个 main", wrong: "同一个 .c 里留了两个 int main()，编译直接报错", right: "一题一个文件，或只留一个 main" }
+    ];
+
+    const starterTips = [
+      { title: "写完先盯等号", content: "== 和 = 已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。" },
+      { title: "输出格式也是分", content: "蓝桥杯逐字符比对，多一个空格、少一个换行都是 0 分，照抄样例格式。" },
+      { title: "先想复杂度", content: "n 到 10 的 6 次方就别写双重循环，暴力只够拿部分分。" },
+      { title: "排序 + 扫描是模板", content: "众数、合并区间、去重、中位数，本质都是排完序再扫一遍。" },
+      { title: "DP 先想依赖谁", content: "数字三角形依赖下一行，所以从最底层往上算，循环方向由依赖关系决定。" },
+      { title: "报错只看第一行", content: "编译器第一个错误往往是真的，后面的多半是连锁反应，先修第一个。" }
+    ];
+
+    function load(key, fallback) {
       try {
-        const saved = localStorage.getItem(storageKey);
-        return saved ? JSON.parse(saved) : starterRecords;
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
       } catch {
-        return starterRecords;
+        return fallback;
       }
     }
-
-    let records = loadRecords();
-
-    function saveRecords() {
-      localStorage.setItem(storageKey, JSON.stringify(records));
+    function save(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
     }
+
+    let records = load(recordKey, starterRecords);
+    let mistakes = load(mistakeKey, starterMistakes);
+    let tips = load(tipKey, starterTips);
+
+    function emptyBox(text) {
+      const div = document.createElement("div");
+      div.className = "empty";
+      div.textContent = text;
+      return div;
+    }
+
+    /* ================= 错题本 ================= */
+    function renderMistakes() {
+      const list = document.querySelector("#mistake-list");
+      list.replaceChildren();
+      if (mistakes.length === 0) { list.append(emptyBox("还没有错题，点上面的「添加一条错题」记下第一条。")); return; }
+
+      mistakes.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.topic;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+
+        const wrong = document.createElement("p");
+        wrong.className = "wrong";
+        wrong.textContent = "错：" + item.wrong;
+
+        const right = document.createElement("p");
+        right.className = "right";
+        right.textContent = "对：" + item.right;
+
+        const del = document.createElement("button");
+        del.className = "del";
+        del.type = "button";
+        del.textContent = "删除";
+        del.addEventListener("click", () => {
+          if (!confirm("删除这条错题？")) return;
+          mistakes.splice(index, 1);
+          save(mistakeKey, mistakes);
+          renderMistakes();
+        });
+
+        card.append(tag, h3, wrong, right, del);
+        list.append(card);
+      });
+    }
+
+    document.querySelector("#mistake-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      mistakes.unshift({
+        topic: data.get("topic"),
+        title: data.get("title").trim(),
+        wrong: data.get("wrong").trim(),
+        right: data.get("right").trim()
+      });
+      save(mistakeKey, mistakes);
+      renderMistakes();
+      event.currentTarget.reset();
+      event.currentTarget.closest("details").open = false;
+    });
+
+    /* ================= 学习心得 ================= */
+    function renderTips() {
+      const list = document.querySelector("#tip-list");
+      list.replaceChildren();
+      if (tips.length === 0) { list.append(emptyBox("还没有心得，点上面的「添加一条心得」写第一条。")); return; }
+
+      tips.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const step = document.createElement("span");
+        step.className = "step";
+        step.textContent = String(index + 1).padStart(2, "0");
+
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+
+        const p = document.createElement("p");
+        p.textContent = item.content;
+
+        const del = document.createElement("button");
+        del.className = "del";
+        del.type = "button";
+        del.textContent = "删除";
+        del.addEventListener("click", () => {
+          if (!confirm("删除这条心得？")) return;
+          tips.splice(index, 1);
+          save(tipKey, tips);
+          renderTips();
+        });
+
+        card.append(step, h3, p, del);
+        list.append(card);
+      });
+    }
+
+    document.querySelector("#tip-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      tips.unshift({
+        title: data.get("title").trim(),
+        content: data.get("content").trim()
+      });
+      save(tipKey, tips);
+      renderTips();
+      event.currentTarget.reset();
+      event.currentTarget.closest("details").open = false;
+    });
+
+    /* ================= 学习记录 ================= */
+    function saveRecords() { save(recordKey, records); }
 
     function renderRecords(query = "") {
       const list = document.querySelector("#record-list");
-      const normalizedQuery = query.trim().toLowerCase();
-
-      const filtered = records.filter(record =>
-        `${record.title} ${record.topic} ${record.content}`
-          .toLowerCase()
-          .includes(normalizedQuery)
+      const q = query.trim().toLowerCase();
+      const filtered = records.filter(r =>
+        `${r.title} ${r.topic} ${r.content}`.toLowerCase().includes(q)
       );
 
       list.replaceChildren();
-
       if (filtered.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "没有找到匹配的记录。试试其他关键词，或新增一条记录。";
-        list.append(empty);
+        list.append(emptyBox("没有找到匹配的记录。试试其他关键词，或新增一条记录。"));
         return;
       }
 
@@ -430,20 +532,20 @@
 
     document.querySelector("#record-form").addEventListener("submit", event => {
       event.preventDefault();
-
-      const formData = new FormData(event.currentTarget);
+      const data = new FormData(event.currentTarget);
       records.unshift({
-        title: formData.get("title").trim(),
-        topic: formData.get("topic"),
+        title: data.get("title").trim(),
+        topic: data.get("topic"),
         date: new Date().toISOString().slice(0, 10),
-        content: formData.get("content").trim()
+        content: data.get("content").trim()
       });
-
       saveRecords();
       renderRecords(document.querySelector("#search").value);
       event.currentTarget.reset();
     });
 
+    renderMistakes();
+    renderTips();
     renderRecords();
   </script>
 </body>
