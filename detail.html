@@ -108,7 +108,7 @@
       if (isMistake) {
         const l1 = document.createElement("div");
         l1.className = "label";
-        l1.textContent = "错在哪";
+        l1.textContent = "心得";
 
         const pWrong = document.createElement("div");
         pWrong.className = "text wrong";
@@ -116,7 +116,7 @@
 
         const l2 = document.createElement("div");
         l2.className = "label";
-        l2.textContent = "正确做法";
+        l2.textContent = "算法";
 
         const pRight = document.createElement("div");
         pRight.className = "text right";
@@ -245,7 +245,7 @@
         fCode = document.createElement("textarea");
         fCode.className = "code-input";
         fCode.value = item.code || "";
-        box.append(field("我错在哪", fWrong), field("正确做法", fRight), field("代码", fCode));
+        box.append(field("心得", fWrong), field("算法", fRight), field("代码", fCode));
       } else {
         fWrong = document.createElement("textarea");
         fWrong.value = item.content;
