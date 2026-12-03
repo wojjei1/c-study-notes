@@ -91,12 +91,22 @@
     ta.dataset.enhanced = "1";
     ta.spellcheck = false;
     ta.setAttribute("wrap", "off");
+    /* 内联样式：不依赖外部 CSS，避免缓存导致错位 */
+    ta.style.whiteSpace = "pre-wrap";
+    ta.style.overflowWrap = "anywhere";
+    ta.style.wordBreak = "break-word";
+    ta.style.overflowX = "hidden";
+    ta.style.overflowY = "hidden";
+    ta.style.letterSpacing = "0";
 
     const wrap = document.createElement("div");
     wrap.className = "editor";
 
     const pre = document.createElement("pre");
     pre.className = "highlight";
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.overflowWrap = "anywhere";
+    pre.style.wordBreak = "break-word";
     pre.setAttribute("aria-hidden", "true");
     const code = document.createElement("code");
     pre.append(code);
@@ -111,6 +121,7 @@
     }
 
     ta.addEventListener("input", refresh);
+    ta.addEventListener("scroll", () => { if (ta.scrollLeft !== 0) ta.scrollLeft = 0; });
 
     ta.addEventListener("keydown", event => {
       const s = ta.selectionStart;
