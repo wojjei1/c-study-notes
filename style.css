@@ -129,8 +129,9 @@ textarea { min-height: 80px; resize: vertical; }
 }
 
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-.field { display: grid; gap: 6px; margin-bottom: 13px; font-size: 13px; font-weight: 650; }
+.field { display: grid; gap: 5px; margin-bottom: 13px; font-size: 12px; font-weight: 650; }
 .field.full { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { font-size: 13.5px; padding: 8px 11px; }
 
 footer { padding: 24px 0 34px; color: var(--muted); font-size: 13px; text-align: center; }
 
@@ -139,7 +140,7 @@ pre.code {
   background: #1f2a24; color: #e7f2ea;
   font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
   font-size: 14.5px; line-height: 1.7; white-space: pre;
-  max-height: 62vh; overflow: auto;
+  overflow-x: auto;
 }
 textarea.code-input {
   font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
