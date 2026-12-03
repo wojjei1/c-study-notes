@@ -158,6 +158,22 @@
         <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">前往讨论区</a>
       </div>
     </section>
+
+    <section id="data">
+      <div class="section-heading">
+        <div><h2>数据备份</h2><p>数据只存在当前浏览器里，建议定期导出。</p></div>
+      </div>
+      <div class="form-card">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="export-btn" class="button" type="button">导出备份（.json）</button>
+          <button id="import-btn" class="btn-ghost" type="button">导入备份</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p style="margin:12px 0 0;color:#78847d;font-size:13px;">
+          本地文件和线上网址的数据是<b>分开的两套</b>，换电脑、换浏览器、本地↔线上都可以用导出/导入搬运。
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>C 学习手记 · 持续记录，持续进步</footer>
@@ -377,9 +393,65 @@
       event.currentTarget.reset();
     });
 
+    /* ===== 数据备份：每次保存都留一份 last-good 快照 ===== */
+    function bundle() {
+      return {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        mistakes: load(mistakeKey, []),
+        tips: load(tipKey, []),
+        records: load(recordKey, [])
+      };
+    }
+    function snapshot() {
+      try { localStorage.setItem("c-study-lastgood", JSON.stringify(bundle())); } catch {}
+    }
+
+    document.querySelector("#export-btn").addEventListener("click", () => {
+      const data = JSON.stringify(bundle(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const a = document.createElement("a");
+      const d = new Date();
+      const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      a.href = URL.createObjectURL(blob);
+      a.download = "c-study-backup-" + stamp + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+
+    document.querySelector("#import-btn").addEventListener("click", () => {
+      document.querySelector("#import-file").click();
+    });
+
+    document.querySelector("#import-file").addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.mistakes) && !Array.isArray(data.tips) && !Array.isArray(data.records)) {
+            alert("这不是本站的备份文件。");
+            return;
+          }
+          if (!confirm("导入会覆盖当前浏览器的内容，确定吗？")) return;
+          if (Array.isArray(data.mistakes)) save(mistakeKey, data.mistakes);
+          if (Array.isArray(data.tips)) save(tipKey, data.tips);
+          if (Array.isArray(data.records)) save(recordKey, data.records);
+          alert("导入成功，页面将刷新。");
+          location.reload();
+        } catch (err) {
+          alert("文件解析失败：" + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
     renderMistakes();
     renderTips();
     renderRecords();
+    snapshot();
     if (window.initCodeEditors) window.initCodeEditors(document);
     if (window.initThemeControl) window.initThemeControl();
   </script>
