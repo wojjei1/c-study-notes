@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C 学习手记</title>
   <link rel="stylesheet" href="style-2.css">
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js"></script>
 </head>
 <body>
   <header>
@@ -378,6 +380,8 @@
     renderMistakes();
     renderTips();
     renderRecords();
+    if (window.initCodeEditors) window.initCodeEditors(document);
+    if (window.initThemeControl) window.initThemeControl();
   </script>
 </body>
 </html>

@@ -1,0 +1,96 @@
+/* ===== 代码编辑器（高亮层 + 透明 textarea） ===== */
+:root {
+  --code-bg: #1f2a24;
+  --code-fg: #e7f2ea;
+  --cm-keyword: #7fb3ff;
+  --cm-string: #a5d6a7;
+  --cm-comment: #8a9a91;
+  --cm-number: #ffcc80;
+  --cm-pre: #c792ea;
+  --code-size: 14px;
+}
+
+.editor {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid #2e3d35;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.editor:focus-within { border-color: #6cbf8f; }
+
+.editor pre.highlight,
+.editor textarea {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: var(--code-size);
+  line-height: 1.7;
+  white-space: pre;
+  tab-size: 4;
+  letter-spacing: 0;
+}
+
+.editor pre.highlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--code-fg);
+  pointer-events: none;
+}
+
+.editor textarea {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-fg);
+  resize: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  outline: none;
+}
+.editor textarea::placeholder { color: #6f8078; }
+.editor textarea::selection { background: rgba(120, 190, 155, .35); }
+
+/* 语法着色 */
+.cm-keyword { color: var(--cm-keyword); }
+.cm-string  { color: var(--cm-string); }
+.cm-comment { color: var(--cm-comment); font-style: italic; }
+.cm-number  { color: var(--cm-number); }
+.cm-pre     { color: var(--cm-pre); }
+
+/* ===== 主题面板 ===== */
+.theme-btn {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  font-size: 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+.theme-btn:hover { border-color: #b7ddc5; }
+
+.theme-panel {
+  position: fixed; right: 20px; bottom: 78px; z-index: 41;
+  width: 268px; background: #fff; border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 18px; box-shadow: 0 12px 34px rgba(0,0,0,.14);
+}
+.theme-panel[hidden] { display: none; }
+.theme-panel h4 { margin: 0 0 10px; font-size: 14px; }
+.theme-panel .row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 9px; font-size: 12.5px; color: var(--muted);
+}
+.theme-panel input[type="color"] {
+  width: 44px; height: 26px; padding: 0; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; cursor: pointer;
+}
+.theme-panel input[type="range"] { width: 120px; }
+.theme-panel .foot { display: flex; gap: 8px; margin-top: 12px; }
+.theme-panel .theme-reset {
+  flex: 1; border: 1px solid var(--border); background: #fff; color: var(--muted);
+  border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.theme-panel .theme-reset:hover { border-color: #c9d6cd; color: var(--text); }

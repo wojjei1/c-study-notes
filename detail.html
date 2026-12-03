@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>详情 · C 学习手记</title>
   <link rel="stylesheet" href="style-2.css">
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js"></script>
 </head>
 <body>
   <header>
@@ -74,6 +76,8 @@
       renderView();
     }
 
+    if (window.initThemeControl) window.initThemeControl();
+
     function autoGrow(el) {
       el.style.height = "auto";
       el.style.height = Math.max(el.scrollHeight + 2, 90) + "px";
@@ -90,7 +94,7 @@
     }
 
     function bindAutoGrow(container) {
-      container.querySelectorAll("textarea").forEach(ta => {
+      container.querySelectorAll("textarea:not(.code-input)").forEach(ta => {
         autoGrow(ta);
         ta.addEventListener("input", () => autoGrow(ta));
       });
@@ -210,6 +214,7 @@
 
       root.replaceChildren(...nodes);
       bindAutoGrow(root);
+      if (window.initCodeEditors) window.initCodeEditors(root);
     }
 
     /* ============ 子题型 ============ */
@@ -369,6 +374,7 @@
       actions.append(saveBtn, cancelBtn);
       card.replaceChildren(field("算法", fAlgo), field("代码", fCode), actions);
       bindAutoGrow(card);
+      if (window.initCodeEditors) window.initCodeEditors(card);
     }
 
     /* ============ 编辑主内容 ============ */
@@ -436,6 +442,7 @@
 
       root.replaceChildren(box);
       bindAutoGrow(root);
+      if (window.initCodeEditors) window.initCodeEditors(root);
       fTitle.focus();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
