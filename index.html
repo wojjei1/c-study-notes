@@ -12,7 +12,7 @@
       <a class="brand" href="#">C <span>学习手记</span></a>
       <div class="nav-links">
         <a href="#roadmap">学习路线</a>
-        <a href="#mistakes">错题本</a>
+        <a href="#mistakes">题型积累</a>
         <a href="#tips">学习心得</a>
         <a href="#records">学习记录</a>
         <a href="#add-record">新增记录</a>
@@ -50,13 +50,13 @@
     <section id="mistakes">
       <div class="section-heading">
         <div>
-          <h2>错题本</h2>
-          <p>点卡片进入详情页，代码、错因、改正都在里面。</p>
+          <h2>题型积累</h2>
+          <p>点卡片进入详情页，代码、心得、算法都在里面。</p>
         </div>
       </div>
 
       <details class="panel">
-        <summary>＋ 添加一条错题</summary>
+        <summary>＋ 添加一条题型</summary>
         <form id="mistake-form" class="mini-form">
           <div class="row">
             <label class="field" style="margin:0;">
@@ -87,7 +87,7 @@
             算法
             <textarea name="right" maxlength="600" placeholder="应该怎么写 / 为什么会这样" required></textarea>
           </label>
-          <div><button class="button" type="submit">保存错题</button></div>
+          <div><button class="button" type="submit">保存题型</button></div>
         </form>
       </details>
 
@@ -250,7 +250,7 @@
       const list = document.querySelector("#mistake-list");
       list.replaceChildren();
       if (mistakes.length === 0) {
-        list.append(emptyBox("还没有错题，点上面的「添加一条错题」记下第一条。"));
+        list.append(emptyBox("还没有题型，点上面的「添加一条题型」记下第一条。"));
         return;
       }
 

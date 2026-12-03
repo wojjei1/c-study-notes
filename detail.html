@@ -11,7 +11,7 @@
     <nav class="container nav" aria-label="主导航">
       <a class="brand" href="index.html">C <span>学习手记</span></a>
       <div class="nav-links">
-        <a href="index.html#mistakes">错题本</a>
+        <a href="index.html#mistakes">题型积累</a>
         <a href="index.html#tips">学习心得</a>
         <a href="index.html#records">学习记录</a>
         <a href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">分享经验</a>
@@ -64,8 +64,8 @@
     const list = load(key, isMistake ? starterMistakes : starterTips);
 
     document.querySelector("#back-link").href = isMistake ? "index.html#mistakes" : "index.html#tips";
-    document.querySelector("#back-link").textContent = isMistake ? "← 返回错题本" : "← 返回学习心得";
-    document.querySelector("#crumb").textContent = isMistake ? "错题本 / 详情" : "学习心得 / 详情";
+    document.querySelector("#back-link").textContent = isMistake ? "← 返回题型积累" : "← 返回学习心得";
+    document.querySelector("#crumb").textContent = isMistake ? "题型积累 / 详情" : "学习心得 / 详情";
 
     const index = list.findIndex(item => String(item.id) === String(id));
     const root = document.querySelector("#content");
@@ -213,7 +213,7 @@
       box.className = "detail";
 
       const h1 = document.createElement("h1");
-      h1.textContent = isMistake ? "编辑错题" : "编辑心得";
+      h1.textContent = isMistake ? "编辑题型" : "编辑心得";
       h1.style.fontSize = "19px";
       box.append(h1);
 
