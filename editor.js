@@ -1,46 +1,5 @@
-/* ===== C 代码编辑器：自动配对、自动缩进、高亮、主题 ===== */
+/* ===== C 代码编辑器（单层文本框，稳定版） ===== */
 (function () {
-
-  /* ===== 运行时注入样式：不依赖外部 CSS，避免缓存导致错位 ===== */
-  (function injectStyle() {
-    if (document.getElementById("c-editor-style")) return;
-    const s = document.createElement("style");
-    s.id = "c-editor-style";
-    s.textContent = 
-      .editor { position: relative !important; border-radius: 12px !important;
-        border: 1px solid #2e3d35 !important; background: var(--code-bg, #1f2a24) !important;
-        overflow: hidden !important; }
-      .editor pre.highlight, .editor textarea {
-        margin: 0 !important; padding: 14px 16px !important;
-        font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
-        font-size: var(--code-size, 14px) !important;
-        line-height: 1.7 !important; letter-spacing: 0 !important;
-        white-space: pre-wrap !important; overflow-wrap: anywhere !important;
-        word-break: break-word !important; tab-size: 4 !important;
-        box-sizing: border-box !important;
-      }
-      .editor pre.highlight {
-        position: absolute !important; inset: 0 !important;
-        overflow: hidden !important; color: var(--code-fg, #e7f2ea) !important;
-        pointer-events: none !important;
-      }
-      .editor textarea {
-        position: relative !important; display: block !important;
-        width: 100% !important; min-height: 140px !important;
-        border: 0 !important; background: transparent !important;
-        color: transparent !important; caret-color: var(--code-fg, #e7f2ea) !important;
-        resize: none !important; overflow: hidden !important; outline: none !important;
-      }
-      .editor textarea::selection { background: rgba(120,190,155,.28) !important; color: var(--code-fg, #e7f2ea) !important; }
-      .cm-keyword { color: var(--cm-keyword, #7fb3ff) !important; }
-      .cm-string  { color: var(--cm-string, #a5d6a7) !important; }
-      .cm-comment { color: var(--cm-comment, #8a9a91) !important; font-style: italic !important; }
-      .cm-number  { color: var(--cm-number, #ffcc80) !important; }
-      .cm-pre     { color: var(--cm-pre, #c792ea) !important; }
-    ;
-    document.head.append(s);
-  })();
-
   const THEME_KEY = "c-study-theme";
 
   const DEFAULTS = {
@@ -93,20 +52,16 @@
       last = m.index + m[0].length;
     }
     out += escapeHtml(code.slice(last));
-    return out + "\n";
+    return out;
   }
+  window.highlightC = highlight;
 
   const PAIRS = { "{": "}", "(": ")", "[": "]", '"': '"', "'": "'" };
   const CLOSERS = { "}": "{", ")": "(", "]": "[", '"': '"', "'": "'" };
 
-  function lineStart(text, pos) {
-    const i = text.lastIndexOf("\n", pos - 1);
-    return i + 1;
-  }
-
   function currentIndent(text, pos) {
-    const start = lineStart(text, pos);
-    const line = text.slice(start, pos);
+    const i = text.lastIndexOf("\n", pos - 1);
+    const line = text.slice(i + 1, pos);
     const m = line.match(/^[ \t]*/);
     return m ? m[0] : "";
   }
@@ -115,8 +70,7 @@
     ta.focus();
     const ok = document.execCommand && document.execCommand("insertText", false, text);
     if (!ok) {
-      const s = ta.selectionStart;
-      const e = ta.selectionEnd;
+      const s = ta.selectionStart, e = ta.selectionEnd;
       ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
       ta.selectionStart = ta.selectionEnd = s + text.length;
     }
@@ -131,76 +85,54 @@
     if (ta.dataset.enhanced === "1") return;
     ta.dataset.enhanced = "1";
     ta.spellcheck = false;
-    ta.setAttribute("wrap", "off");
-    /* 内联样式：不依赖外部 CSS，避免缓存导致错位 */
-    ta.style.whiteSpace = "pre-wrap";
-    ta.style.overflowWrap = "anywhere";
-    ta.style.wordBreak = "break-word";
-    ta.style.overflow = "hidden";
-    ta.style.letterSpacing = "0";
-    ta.style.fontFamily = 'Consolas, "Cascadia Mono", "Courier New", monospace';
-    ta.style.fontSize = "var(--code-size, 14px)";
-    ta.style.lineHeight = "1.7";
-    ta.style.padding = "14px 16px";
-    ta.style.boxSizing = "border-box";
 
-    const wrap = document.createElement("div");
-    wrap.className = "editor";
-
-    const pre = document.createElement("pre");
-    pre.className = "highlight";
-    pre.style.whiteSpace = "pre-wrap";
-    pre.style.overflowWrap = "anywhere";
-    pre.style.wordBreak = "break-word";
-    pre.style.fontFamily = 'Consolas, "Cascadia Mono", "Courier New", monospace';
-    pre.style.fontSize = "var(--code-size, 14px)";
-    pre.style.lineHeight = "1.7";
-    pre.style.padding = "14px 16px";
-    pre.style.boxSizing = "border-box";
-    pre.setAttribute("aria-hidden", "true");
-    const code = document.createElement("code");
-    pre.append(code);
-
-    ta.parentNode.insertBefore(wrap, ta);
-    wrap.append(pre, ta);
+    const s = ta.style;
+    s.display = "block";
+    s.width = "100%";
+    s.minHeight = "160px";
+    s.padding = "14px 16px";
+    s.border = "1px solid #2e3d35";
+    s.borderRadius = "12px";
+    s.background = "var(--code-bg, #1f2a24)";
+    s.color = "var(--code-fg, #e7f2ea)";
+    s.caretColor = "var(--code-fg, #e7f2ea)";
+    s.fontFamily = 'Consolas, "Cascadia Mono", "Courier New", monospace';
+    s.fontSize = "var(--code-size, 14px)";
+    s.lineHeight = "1.7";
+    s.whiteSpace = "pre-wrap";
+    s.overflowWrap = "anywhere";
+    s.wordBreak = "break-word";
+    s.overflow = "hidden";
+    s.resize = "none";
+    s.boxSizing = "border-box";
+    s.letterSpacing = "0";
 
     function setHeight() {
-      const prev = ta.style.height;
       ta.style.height = "auto";
-      const h = Math.max(ta.scrollHeight, 140);
-      ta.style.setProperty("height", h + "px", "important");
-      ta.scrollLeft = 0;
-      if (prev === "auto") return;
+      ta.style.height = Math.max(ta.scrollHeight, 160) + "px";
     }
 
-    function refresh() {
-      code.innerHTML = highlight(ta.value);
-      setHeight();
-      requestAnimationFrame(setHeight);
-      setTimeout(setHeight, 60);
-      setTimeout(setHeight, 200);
-    }
-
-    ta.addEventListener("input", refresh);
-    ta.addEventListener("scroll", () => { if (ta.scrollLeft !== 0) ta.scrollLeft = 0; });
+    ta.addEventListener("input", setHeight);
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 30);
+    setTimeout(setHeight, 150);
+    setHeight();
 
     ta.addEventListener("keydown", event => {
-      const s = ta.selectionStart;
-      const e = ta.selectionEnd;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
       const value = ta.value;
 
-      /* Tab：插入 4 个空格 */
       if (event.key === "Tab") {
         event.preventDefault();
         insertText(ta, "    ");
         return;
       }
 
-      /* 回车：自动缩进 / 括号内换行 */
       if (event.key === "Enter") {
-        const prev = value[s - 1];
-        const next = value[s];
-        const indent = currentIndent(value, s);
+        const prev = value[start - 1];
+        const next = value[start];
+        const indent = currentIndent(value, start);
 
         if (prev === "{" && next === "}") {
           event.preventDefault();
@@ -208,7 +140,7 @@
           insertText(ta, "\n" + inner + "\n" + indent, inner.length + 1);
           return;
         }
-        if (prev === "{" || prev === ";" || prev === "{") {
+        if (prev === "{" || prev === ";") {
           event.preventDefault();
           insertText(ta, "\n" + indent + "    ");
           return;
@@ -221,52 +153,43 @@
         return;
       }
 
-      /* 自动补右括号 */
       if (PAIRS[event.key]) {
         const open = event.key;
         const close = PAIRS[open];
         event.preventDefault();
 
-        if (s !== e) {
-          const sel = value.slice(s, e);
+        if (start !== end) {
+          const sel = value.slice(start, end);
           insertText(ta, open + sel + close, close.length + sel.length);
-          ta.selectionStart = s + 1;
-          ta.selectionEnd = s + 1 + sel.length;
+          ta.selectionStart = start + 1;
+          ta.selectionEnd = start + 1 + sel.length;
           return;
         }
-        /* 输入引号时，如果下一个字符就是同样的引号，直接跳过 */
         if (next === close && (open === '"' || open === "'")) {
-          ta.selectionStart = ta.selectionEnd = s + 1;
+          ta.selectionStart = ta.selectionEnd = start + 1;
           return;
         }
         insertText(ta, open + close, close.length);
         return;
       }
 
-      /* 输入右括号时，如果下一个字符就是它，跳过 */
-      if (CLOSERS[event.key] && value[s] === event.key) {
+      if (CLOSERS[event.key] && value[start] === event.key) {
         event.preventDefault();
-        ta.selectionStart = ta.selectionEnd = s + 1;
+        ta.selectionStart = ta.selectionEnd = start + 1;
         return;
       }
 
-      /* 退格：删除空括号对 */
-      if (event.key === "Backspace" && s === e && s > 0) {
-        const prev = value[s - 1];
-        const next = value[s];
+      if (event.key === "Backspace" && start === end && start > 0) {
+        const prev = value[start - 1];
+        const next = value[start];
         if (PAIRS[prev] && PAIRS[prev] === next) {
           event.preventDefault();
-          ta.selectionStart = s - 1;
-          ta.selectionEnd = s + 1;
+          ta.selectionStart = start - 1;
+          ta.selectionEnd = start + 1;
           insertText(ta, "");
-          return;
         }
       }
     });
-
-    refresh();
-    window.addEventListener("resize", refresh);
-    return { refresh: refresh, textarea: ta };
   }
 
   window.initCodeEditors = function (root) {
@@ -293,7 +216,6 @@
       return raw ? JSON.parse(raw) : null;
     } catch { return null; }
   }
-
   function saveTheme(t) {
     try { localStorage.setItem(THEME_KEY, JSON.stringify(t)); } catch {}
   }
@@ -317,16 +239,11 @@
 
     const theme = Object.assign({}, DEFAULTS, loadTheme() || {});
     const fields = [
-      ["bg", "背景", "color"],
-      ["fg", "文字", "color"],
-      ["keyword", "关键字", "color"],
-      ["string", "字符串", "color"],
-      ["comment", "注释", "color"],
-      ["number", "数字", "color"],
-      ["pre", "预处理", "color"]
+      ["bg", "背景"], ["fg", "文字"], ["keyword", "关键字"],
+      ["string", "字符串"], ["comment", "注释"], ["number", "数字"], ["pre", "预处理"]
     ];
 
-    fields.forEach(([key, label, kind]) => {
+    fields.forEach(([key, label]) => {
       const row = document.createElement("div");
       row.className = "row";
       const lab = document.createElement("span");
@@ -338,6 +255,7 @@
         theme[key] = input.value;
         applyTheme(theme);
         saveTheme(theme);
+        applyThemeToTextareas(theme);
       });
       row.append(lab, input);
       panel.append(row);
@@ -356,6 +274,7 @@
       theme.size = Number(sizeInput.value);
       applyTheme(theme);
       saveTheme(theme);
+      applyThemeToTextareas(theme);
     });
     sizeRow.append(sizeLabel, sizeInput);
     panel.append(sizeRow);
@@ -370,6 +289,7 @@
       Object.assign(theme, DEFAULTS);
       applyTheme(theme);
       saveTheme(theme);
+      applyThemeToTextareas(theme);
       panel.querySelectorAll('input[type="color"]').forEach((input, i) => {
         input.value = theme[fields[i][0]];
       });
@@ -379,7 +299,17 @@
     panel.append(foot);
 
     btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
-
     document.body.append(btn, panel);
   };
+
+  function applyThemeToTextareas(theme) {
+    document.querySelectorAll("textarea.code-input").forEach(ta => {
+      ta.style.background = theme.bg;
+      ta.style.color = theme.fg;
+      ta.style.caretColor = theme.fg;
+      ta.style.fontSize = theme.size + "px";
+      ta.style.height = "auto";
+      ta.style.height = Math.max(ta.scrollHeight, 160) + "px";
+    });
+  }
 })();
