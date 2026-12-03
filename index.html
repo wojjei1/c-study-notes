@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C 学习手记</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #23845b;
+      --green-light: #eaf5ee;
+      --text: #25332c;
+      --muted: #78847d;
+      --border: #e6ebe7;
+      --background: #f7f9f7;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 40px, 1040px); margin: 0 auto; }
+    header { background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid var(--border); }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 19px; font-weight: 750; letter-spacing: 0.3px; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; gap: 26px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--green); }
+    .hero {
+      margin: 34px 0; padding: 52px; border: 1px solid #e3eee6; border-radius: 20px;
+      background: linear-gradient(120deg, #edf7ef, #f8fbf8 70%);
+    }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    h1 { margin: 10px 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.2; }
+    .hero p { max-width: 580px; margin: 14px 0 24px; color: var(--muted); }
+    .button {
+      display: inline-block; padding: 10px 17px; border: 0; border-radius: 9px;
+      background: var(--green); color: white; font: inherit; font-size: 14px;
+      font-weight: 650; cursor: pointer;
+    }
+    .button:hover { background: #196c48; }
+    section { margin: 38px 0; }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px;
+    }
+    h2 { margin: 0; font-size: 22px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .roadmap, .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card, .form-card { border: 1px solid var(--border); border-radius: 13px; background: var(--white); }
+    .card { padding: 19px; }
+    .step {
+      display: inline-grid; width: 28px; height: 28px; place-items: center;
+      border-radius: 8px; background: var(--green-light); color: var(--green);
+      font-size: 13px; font-weight: 700;
+    }
+    .card h3 { margin: 12px 0 5px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 15px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: white; color: var(--text); font: inherit; font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #b7ddc5; border-color: var(--green); }
+    #search { max-width: 320px; }
+    .record { min-height: 150px; }
+    .record-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+    .tag { color: var(--green); font-weight: 650; }
+    .record h3 { margin-top: 13px; }
+    .record .content { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .form-card { padding: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 6px; margin-bottom: 13px; font-size: 13px; font-weight: 650; }
+    .field.full { grid-column: 1 / -1; }
+    textarea { min-height: 110px; resize: vertical; }
+    .empty {
+      grid-column: 1 / -1; padding: 30px; border: 1px dashed var(--border);
+      border-radius: 12px; color: var(--muted); text-align: center;
+    }
+    footer { padding: 24px 0 34px; color: var(--muted); font-size: 13px; text-align: center; }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 28px, 1040px); }
+      .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; gap: 10px 18px; }
+      .hero { padding: 32px 24px; }
+      .roadmap, .records { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="主导航">
+      <a class="brand" href="#">C <span>学习手记</span></a>
+      <div class="nav-links">
+        <a href="#roadmap">学习路线</a>
+        <a href="#records">学习记录</a>
+        <a href="#add-record">新增记录</a>
+        <a href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">分享经验</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">LEARN · PRACTICE · RECORD</div>
+      <h1>用自己的节奏，学好 C 语言</h1>
+      <p>记录学习方法、代码练习和踩过的坑。把知识整理清楚，也分享给正在学习 C 语言的朋友。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="button" href="#roadmap">查看学习路线</a>
+        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener"
+           style="background:#ffffff;color:#23845b;border:1px solid #b7ddc5;">去讨论区分享经验</a>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-heading">
+        <div>
+          <h2>学习路线</h2>
+          <p>循序渐进，边学边练。</p>
+        </div>
+      </div>
+      <div class="roadmap">
+        <article class="card">
+          <span class="step">01</span>
+          <h3>基础语法</h3>
+          <p>变量、数据类型、运算符、输入输出与条件判断。</p>
+        </article>
+        <article class="card">
+          <span class="step">02</span>
+          <h3>循环与函数</h3>
+          <p>循环结构、函数定义、参数传递与作用域。</p>
+        </article>
+        <article class="card">
+          <span class="step">03</span>
+          <h3>数组与指针</h3>
+          <p>数组、字符串、指针，以及它们之间的关系。</p>
+        </article>
+        <article class="card">
+          <span class="step">04</span>
+          <h3>结构体与文件</h3>
+          <p>结构体、枚举、文件读写和简单的数据组织。</p>
+        </article>
+        <article class="card">
+          <span class="step">05</span>
+          <h3>动态内存</h3>
+          <p>内存分配与释放，理解常见内存问题。</p>
+        </article>
+        <article class="card">
+          <span class="step">06</span>
+          <h3>小项目练习</h3>
+          <p>通过小项目综合使用知识，逐步提升编程能力。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="records">
+      <div class="section-heading">
+        <div>
+          <h2>学习记录</h2>
+          <p>查找主题，回顾学过的内容。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索标题、主题或内容…" aria-label="搜索学习记录">
+      </div>
+      <div id="record-list" class="records" aria-live="polite"></div>
+    </section>
+
+    <section id="share">
+      <div class="section-heading">
+        <div>
+          <h2>分享经验</h2>
+          <p>在 GitHub 讨论区发帖，和大家交流学习方法、代码练习和踩坑经验。</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <p style="margin:0 0 14px;color:#78847d;">
+          讨论区对所有人开放：可以提问、分享代码片段、记录踩坑过程。发帖需要登录 GitHub 账号。
+        </p>
+        <a class="button" href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">
+          前往讨论区
+        </a>
+      </div>
+    </section>
+
+    <section id="add-record">
+      <div class="section-heading">
+        <div>
+          <h2>新增学习记录</h2>
+          <p>记录会保存在当前浏览器中。</p>
+        </div>
+      </div>
+      <form id="record-form" class="form-card">
+        <div class="form-grid">
+          <label class="field">
+            标题
+            <input name="title" type="text" maxlength="60" placeholder="例如：第一次理解指针" required>
+          </label>
+          <label class="field">
+            学习主题
+            <select name="topic">
+              <option>基础语法</option>
+              <option>循环与函数</option>
+              <option>数组与字符串</option>
+              <option>指针</option>
+              <option>结构体</option>
+              <option>文件操作</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <label class="field full">
+            学习方法、心得或易错点
+            <textarea name="content" maxlength="1000" placeholder="写下你学到了什么、如何练习，或者遇到了什么问题…" required></textarea>
+          </label>
+        </div>
+        <button class="button" type="submit">保存记录</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    C 学习手记 · 持续记录，持续进步
+  </footer>
+
+  <script>
+    const storageKey = "c-study-notes";
+    const starterRecords = [
+      {
+        title: "从小程序开始练习",
+        topic: "学习方法",
+        date: "2026-12-03",
+        content: "学完一个知识点后，尝试写一个小程序验证理解。遇到问题时，先读编译器提示，再缩小问题范围。"
+      },
+      {
+        title: "整理容易混淆的概念",
+        topic: "基础语法",
+        date: "2026-12-02",
+        content: "把容易混淆的语法记下来，配上短小的代码例子。隔几天重新做一次练习，比只看笔记更容易发现遗漏。"
+      }
+    ];
+
+    function loadRecords() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        return saved ? JSON.parse(saved) : starterRecords;
+      } catch {
+        return starterRecords;
+      }
+    }
+
+    let records = loadRecords();
+
+    function saveRecords() {
+      localStorage.setItem(storageKey, JSON.stringify(records));
+    }
+
+    function renderRecords(query = "") {
+      const list = document.querySelector("#record-list");
+      const normalizedQuery = query.trim().toLowerCase();
+
+      const filtered = records.filter(record =>
+        `${record.title} ${record.topic} ${record.content}`
+          .toLowerCase()
+          .includes(normalizedQuery)
+      );
+
+      list.replaceChildren();
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "没有找到匹配的记录。试试其他关键词，或新增一条记录。";
+        list.append(empty);
+        return;
+      }
+
+      for (const record of filtered) {
+        const card = document.createElement("article");
+        card.className = "card record";
+
+        const top = document.createElement("div");
+        top.className = "record-top";
+
+        const topic = document.createElement("span");
+        topic.className = "tag";
+        topic.textContent = record.topic;
+
+        const date = document.createElement("time");
+        date.textContent = record.date;
+
+        const title = document.createElement("h3");
+        title.textContent = record.title;
+
+        const content = document.createElement("p");
+        content.className = "content";
+        content.textContent = record.content;
+
+        top.append(topic, date);
+        card.append(top, title, content);
+        list.append(card);
+      }
+    }
+
+    document.querySelector("#search").addEventListener("input", event => {
+      renderRecords(event.target.value);
+    });
+
+    document.querySelector("#record-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const formData = new FormData(event.currentTarget);
+      records.unshift({
+        title: formData.get("title").trim(),
+        topic: formData.get("topic"),
+        date: new Date().toISOString().slice(0, 10),
+        content: formData.get("content").trim()
+      });
+
+      saveRecords();
+      renderRecords(document.querySelector("#search").value);
+      event.currentTarget.reset();
+    });
+
+    renderRecords();
+  </script>
+</body>
+</html>
