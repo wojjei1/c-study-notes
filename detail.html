@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>详情 · C 学习手记</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="主导航">
+      <a class="brand" href="index.html">C <span>学习手记</span></a>
+      <div class="nav-links">
+        <a href="index.html#mistakes">错题本</a>
+        <a href="index.html#tips">学习心得</a>
+        <a href="index.html#records">学习记录</a>
+        <a href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">分享经验</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="detail-head">
+      <a id="back-link" href="index.html">← 返回</a>
+      <span id="crumb"></span>
+    </div>
+
+    <div id="content"></div>
+  </main>
+
+  <footer>C 学习手记 · 持续记录，持续进步</footer>
+
+  <script>
+    const mistakeKey = "c-study-mistakes";
+    const tipKey = "c-study-tips";
+
+    const starterMistakes = [
+      { id: "s0", topic: "扫雷 · 分支", title: "把 = 写成了 ==", wrong: "if (mine[x][y] = '0')，赋值当比较，条件恒为真", right: "if (mine[x][y] == '0')",
+        code: "/* 错 */\nif (mine[x][y] = '0')\n    count++;\n\n/* 对 */\nif (mine[x][y] == '0')\n    count++;" },
+      { id: "s1", topic: "宏定义", title: "宏没加括号", wrong: "#define ROW RO+2 展开成 ROW*LOW 变成 RO+2*LOW", right: "#define ROW (RO+2)",
+        code: "/* 错 */\n#define ROW RO+2\nint a[ROW * LOW];\n\n/* 对 */\n#define ROW (RO+2)\nint a[ROW * LOW];" }
+    ];
+
+    const starterTips = [
+      { id: "t0", title: "写完先盯等号", content: "== 和 = 已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。" }
+    ];
+
+    function load(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function save(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    const params = new URLSearchParams(location.search);
+    const type = params.get("type") || "mistake";
+    const id = params.get("id") || "";
+
+    const isMistake = type === "mistake";
+    const key = isMistake ? mistakeKey : tipKey;
+    const list = load(key, isMistake ? starterMistakes : starterTips);
+
+    document.querySelector("#back-link").href = isMistake ? "index.html#mistakes" : "index.html#tips";
+    document.querySelector("#back-link").textContent = isMistake ? "← 返回错题本" : "← 返回学习心得";
+    document.querySelector("#crumb").textContent = isMistake ? "错题本 / 详情" : "学习心得 / 详情";
+
+    const index = list.findIndex(item => String(item.id) === String(id));
+    const root = document.querySelector("#content");
+
+    function notFound() {
+      const div = document.createElement("div");
+      div.className = "notice";
+      div.textContent = "没有找到这条内容，可能已被删除。";
+      const a = document.createElement("a");
+      a.href = isMistake ? "index.html#mistakes" : "index.html#tips";
+      a.className = "button";
+      a.style.marginTop = "16px";
+      a.textContent = "返回列表";
+      div.append(document.createElement("br"), a);
+      root.replaceChildren(div);
+    }
+
+    if (index < 0) {
+      notFound();
+    } else {
+      renderView();
+    }
+
+    function renderView() {
+      const item = list[index];
+      document.title = item.title + " · C 学习手记";
+
+      const detail = document.createElement("article");
+      detail.className = "detail";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = isMistake ? item.topic : "学习心得";
+
+      const h1 = document.createElement("h1");
+      h1.textContent = item.title;
+
+      detail.append(tag, h1);
+
+      if (isMistake) {
+        const l1 = document.createElement("div");
+        l1.className = "label";
+        l1.textContent = "错在哪";
+
+        const pWrong = document.createElement("div");
+        pWrong.className = "text wrong";
+        pWrong.textContent = item.wrong;
+
+        const l2 = document.createElement("div");
+        l2.className = "label";
+        l2.textContent = "正确做法";
+
+        const pRight = document.createElement("div");
+        pRight.className = "text right";
+        pRight.textContent = item.right;
+
+        const l3 = document.createElement("div");
+        l3.className = "label";
+        l3.textContent = "代码";
+
+        const codeWrap = document.createElement("div");
+        if (item.code && item.code.trim()) {
+          const pre = document.createElement("pre");
+          pre.className = "code";
+          const code = document.createElement("code");
+          code.textContent = item.code;
+          pre.append(code);
+          codeWrap.append(pre);
+        } else {
+          const p = document.createElement("div");
+          p.className = "text";
+          p.style.color = "#a4b0a9";
+          p.textContent = "（还没有代码，点「编辑」添加）";
+          codeWrap.append(p);
+        }
+
+        detail.append(l1, pWrong, l2, pRight, l3, codeWrap);
+      } else {
+        const l = document.createElement("div");
+        l.className = "label";
+        l.textContent = "内容";
+
+        const p = document.createElement("div");
+        p.className = "text";
+        p.textContent = item.content;
+
+        detail.append(l, p);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "button";
+      editBtn.textContent = "编辑";
+      editBtn.addEventListener("click", renderEditor);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-danger";
+      delBtn.textContent = "删除";
+      delBtn.addEventListener("click", () => {
+        if (!confirm("删除这条内容？删除后无法恢复。")) return;
+        list.splice(index, 1);
+        save(key, list);
+        location.href = isMistake ? "index.html#mistakes" : "index.html#tips";
+      });
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "btn-ghost";
+      backBtn.textContent = "返回列表";
+      backBtn.addEventListener("click", () => {
+        location.href = isMistake ? "index.html#mistakes" : "index.html#tips";
+      });
+
+      actions.append(editBtn, delBtn, backBtn);
+      detail.append(actions);
+
+      root.replaceChildren(detail);
+    }
+
+    function field(label, control) {
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.style.margin = "0 0 16px";
+      const lab = document.createElement("span");
+      lab.textContent = label;
+      wrap.append(lab, control);
+      return wrap;
+    }
+
+    function renderEditor() {
+      const item = list[index];
+
+      const box = document.createElement("article");
+      box.className = "detail";
+
+      const h1 = document.createElement("h1");
+      h1.textContent = isMistake ? "编辑错题" : "编辑心得";
+      h1.style.fontSize = "24px";
+      box.append(h1);
+
+      const fTitle = document.createElement("input");
+      fTitle.type = "text";
+      fTitle.value = item.title;
+
+      let fTopic = null;
+      if (isMistake) {
+        fTopic = document.createElement("select");
+        ["基础语法","循环与函数","数组","指针","字符串","排序与扫描","DP","输入输出","工程 / 编译","其他"]
+          .forEach(t => {
+            const o = document.createElement("option");
+            o.textContent = t;
+            if (t === item.topic) o.selected = true;
+            fTopic.append(o);
+          });
+        box.append(field("分类", fTopic));
+      }
+
+      box.append(field("标题", fTitle));
+
+      let fWrong = null, fRight = null, fCode = null;
+      if (isMistake) {
+        fWrong = document.createElement("textarea");
+        fWrong.value = item.wrong;
+        fRight = document.createElement("textarea");
+        fRight.value = item.right;
+        fCode = document.createElement("textarea");
+        fCode.className = "code-input";
+        fCode.value = item.code || "";
+        box.append(field("我错在哪", fWrong), field("正确做法", fRight), field("代码", fCode));
+      } else {
+        fWrong = document.createElement("textarea");
+        fWrong.value = item.content;
+        box.append(field("内容", fWrong));
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "button";
+      saveBtn.textContent = "保存";
+      saveBtn.addEventListener("click", () => {
+        item.title = fTitle.value.trim() || item.title;
+        if (isMistake) {
+          item.topic = fTopic.value;
+          item.wrong = fWrong.value.trim();
+          item.right = fRight.value.trim();
+          item.code = fCode.value;
+        } else {
+          item.content = fWrong.value.trim();
+        }
+        save(key, list);
+        renderView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "btn-ghost";
+      cancelBtn.textContent = "取消";
+      cancelBtn.addEventListener("click", renderView);
+
+      actions.append(saveBtn, cancelBtn);
+      box.append(actions);
+
+      root.replaceChildren(box);
+      fTitle.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
