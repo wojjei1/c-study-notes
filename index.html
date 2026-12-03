@@ -87,6 +87,10 @@
             算法
             <textarea name="right" maxlength="600" placeholder="应该怎么写 / 为什么会这样" required></textarea>
           </label>
+          <label class="field" style="margin:0;">
+            代码（可选，稍后也能补）
+            <textarea name="code" class="code-input" placeholder="把代码粘贴到这里…"></textarea>
+          </label>
           <div><button class="button" type="submit">保存题型</button></div>
         </form>
       </details>
@@ -321,7 +325,7 @@
         title: data.get("title").trim(),
         wrong: data.get("wrong").trim(),
         right: data.get("right").trim(),
-        code: ""
+        code: (data.get("code") || "").trim()
       });
       save(mistakeKey, mistakes);
       renderMistakes();
