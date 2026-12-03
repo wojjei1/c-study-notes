@@ -55,7 +55,14 @@
   outline: none;
 }
 .editor textarea::placeholder { color: #6f8078; }
-.editor textarea::selection { background: rgba(120, 190, 155, .35); }
+.editor textarea::selection {
+  background: rgba(120, 190, 155, .28);
+  color: var(--code-fg);
+}
+.editor textarea::-moz-selection {
+  background: rgba(120, 190, 155, .28);
+  color: var(--code-fg);
+}
 
 /* 语法着色 */
 .cm-keyword { color: var(--cm-keyword); }
