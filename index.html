@@ -100,6 +100,8 @@
       <a class="brand" href="#">C <span>学习手记</span></a>
       <div class="nav-links">
         <a href="#roadmap">学习路线</a>
+        <a href="#mistakes">错题本</a>
+        <a href="#tips">学习心得</a>
         <a href="#records">学习记录</a>
         <a href="#add-record">新增记录</a>
         <a href="https://github.com/wojjei1/c-study-notes/discussions" target="_blank" rel="noopener">分享经验</a>
@@ -156,6 +158,120 @@
           <span class="step">06</span>
           <h3>小项目练习</h3>
           <p>通过小项目综合使用知识，逐步提升编程能力。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mistakes">
+      <div class="section-heading">
+        <div>
+          <h2>错题本</h2>
+          <p>真正踩过的坑，记下来就不会再踩第二次。</p>
+        </div>
+      </div>
+      <div class="roadmap">
+        <article class="card">
+          <span class="tag">扫雷 · 分支</span>
+          <h3>把 = 写成了 ==</h3>
+          <p style="color:#c0392b;">错：if (mine[x][y] = '0')　这是赋值，条件恒为真</p>
+          <p style="color:#23845b;margin-top:8px;">对：if (mine[x][y] == '0')</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">宏定义</span>
+          <h3>宏没加括号</h3>
+          <p style="color:#c0392b;">错：#define ROW RO+2　展开成 ROW*LOW 变成 RO+2*LOW</p>
+          <p style="color:#23845b;margin-top:8px;">对：#define ROW (RO+2)</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">字符串函数</span>
+          <h3>strncat 忘了补结尾</h3>
+          <p style="color:#c0392b;">错：复制完直接 return，结果串没有 '\0'，打印出乱码</p>
+          <p style="color:#23845b;margin-top:8px;">对：复制完加一句 *a = '\0';</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">边界</span>
+          <h3>strncpy 多写了一个 0</h3>
+          <p style="color:#c0392b;">错：填充循环写 count &lt;= n，比目标长度多写 1 字节</p>
+          <p style="color:#23845b;margin-top:8px;">对：填充条件写 count &lt; n</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">双指针</span>
+          <h3>回文判断镜像下标算错</h3>
+          <p style="color:#c0392b;">错：a[r - 1 - i]　r 已经是最后一个下标，又减 1 就错位了</p>
+          <p style="color:#23845b;margin-top:8px;">对：a[r - i]，或者干脆用 i &lt; j 两个指针</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">排序 + 扫描</span>
+          <h3>把数据范围写死了</h3>
+          <p style="color:#c0392b;">错：while (... &amp;&amp; t &lt;= 5)　把 n 写成了固定值 5</p>
+          <p style="color:#23845b;margin-top:8px;">对：while (t &lt; n &amp;&amp; a[t] == a[j])</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">strtok</span>
+          <h3>重复传串，进度被重置</h3>
+          <p style="color:#c0392b;">错：循环里又调用了一次 my_strtok(arr, ".")，static save 被拉回开头</p>
+          <p style="color:#23845b;margin-top:8px;">对：第一次传串，之后一律传 NULL</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">输入输出</span>
+          <h3>占位符和类型对不上</h3>
+          <p style="color:#c0392b;">错：double 用 %f 读、long long 用 %d 输出</p>
+          <p style="color:#23845b;margin-top:8px;">对：double 用 %lf，long long 用 %lld</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">工程</span>
+          <h3>一个文件里有两个 main</h3>
+          <p style="color:#c0392b;">错：同一个 .c 里留了两个 int main()，编译直接报错</p>
+          <p style="color:#23845b;margin-top:8px;">对：一题一个文件，或只留一个 main</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="section-heading">
+        <div>
+          <h2>学习心得</h2>
+          <p>比记语法更重要的，是这些习惯。</p>
+        </div>
+      </div>
+      <div class="roadmap">
+        <article class="card">
+          <span class="step">01</span>
+          <h3>写完先盯等号</h3>
+          <p>== 和 = 我已经栽了三次：扫雷的判断、strncat 的结尾、memset 的赋值。</p>
+        </article>
+        <article class="card">
+          <span class="step">02</span>
+          <h3>输出格式也是分</h3>
+          <p>蓝桥杯逐字符比对，多一个空格、少一个换行都是 0 分，照抄样例格式。</p>
+        </article>
+        <article class="card">
+          <span class="step">03</span>
+          <h3>先想复杂度</h3>
+          <p>n 到 10 的 6 次方就别写双重循环，暴力只够拿部分分。</p>
+        </article>
+        <article class="card">
+          <span class="step">04</span>
+          <h3>排序 + 扫描是万能模板</h3>
+          <p>众数、合并区间、去重、中位数，本质都是排完序再扫一遍。</p>
+        </article>
+        <article class="card">
+          <span class="step">05</span>
+          <h3>DP 先想“依赖谁”</h3>
+          <p>数字三角形依赖下一行，所以从最底层往上算，循环方向由依赖关系决定。</p>
+        </article>
+        <article class="card">
+          <span class="step">06</span>
+          <h3>报错只看第一行</h3>
+          <p>编译器第一个错误往往是真的，后面的多半是连锁反应，先修第一个。</p>
         </article>
       </div>
     </section>
